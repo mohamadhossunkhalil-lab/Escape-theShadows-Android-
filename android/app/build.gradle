@@ -11,7 +11,7 @@ android {
         minSdk 24
         targetSdk 34
         // رقم الإصدار يزداد تلقائيًا مع كل بناء على GitHub (-Pvc=...) كي يقبل أندرويد التحديث فوق النسخة القديمة
-        versionCode (project.findProperty('vc') ?: '1').toInteger()
+        versionCode ((project.findProperty('vc')?.toString()?.trim()?.takeIf { it.isInteger() }?.toInteger()) ?: 1)
         versionName '1.0'
     }
 
