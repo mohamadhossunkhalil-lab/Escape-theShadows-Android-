@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>اهرب من الظل</title>
-<meta name="theme-color" content="#110a28">
+<meta name="theme-color" content="#05030d">
 <meta name="description" content="لعبة مطاردة: اجمع الجواهر وانجُ من الظل.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="اهرب من الظل">
@@ -191,9 +191,52 @@
   .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
     border:1px solid var(--cyan);color:var(--cyan);font-weight:800;font-size:14px}
   #installNote{font-size:15px}
-  .dl{color:var(--cyan);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-  .dl[hidden]{display:none}
   #installNote.warn{color:#ffb7c5}
+
+  /* ===== المهام والإنجازات وملف اللاعب ===== */
+  #hub{justify-content:flex-start;gap:12px;overflow-y:auto;touch-action:pan-y;background:rgba(5,3,13,.95);padding:22px 16px 32px}
+  #hub .top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(560px,100%)}
+  #hub h2{font-size:clamp(24px,6vw,38px)}
+  #hub .tab{padding:8px 16px;font-size:15px}
+  #hubCoins{color:var(--gold);font-size:18px;font-weight:700}
+  #hubBody{width:min(560px,100%);display:flex;flex-direction:column;gap:10px}
+  .hcard{display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:14px;text-align:right;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+  .hcard.done{border-color:rgba(255,216,107,.55);background:rgba(255,216,107,.07)}
+  .hcard b{font-size:16px;line-height:1.5}
+  .hcard small,.hnote{font-size:13px;color:var(--mute)}
+  .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .rw{color:var(--gold);font-weight:700;font-size:14px;white-space:nowrap}
+  .hsec{font-size:18px;text-align:right;margin-top:6px;color:var(--cyan)}
+  .hbar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .hbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),#b66bff)}
+  .hcard.done .hbar i{background:var(--gold)}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .day{padding:7px 2px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,.12)}
+  .day small{display:block;font-size:11px}
+  .day b{font-size:13px}
+  .day.cur{border-color:var(--gold)}
+  .day.got{background:rgba(255,216,107,.14)}
+  .htitle{font-size:26px!important;color:var(--gold);text-shadow:0 0 14px rgba(255,216,107,.45)}
+  .hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .hs{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;text-align:right;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+  .hs b{font-size:20px}
+  .hs small{font-size:12px;color:var(--mute)}
+  button.dot::after{content:'';display:inline-block;width:9px;height:9px;margin-inline-start:8px;border-radius:50%;
+    background:#ff4d7d;box-shadow:0 0 8px #ff4d7d;vertical-align:middle}
+  #toast{position:fixed;top:124px;left:50%;transform:translate(-50%,-12px);z-index:90;max-width:min(92vw,460px);
+    padding:10px 18px;border-radius:14px;background:rgba(20,12,50,.95);border:1px solid rgba(255,216,107,.6);
+    color:var(--text);font-size:15px;font-weight:700;text-align:center;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;box-shadow:0 0 22px rgba(255,216,107,.25)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== طور أرض المتاهة ===== */
+  button.main.maze{border-color:rgba(182,107,255,.75);color:#efe0ff;background:rgba(182,107,255,.08);
+    box-shadow:0 0 18px rgba(182,107,255,.3),inset 0 0 14px rgba(182,107,255,.12)}
+  button.main.maze:hover{background:rgba(182,107,255,.2);box-shadow:0 0 30px rgba(182,107,255,.55),inset 0 0 18px rgba(182,107,255,.2)}
+  button.main:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+  button.main.maze[hidden]{display:none}
 
   /* ===== إحصائيات الجولة ===== */
   #over{gap:12px}
@@ -255,11 +298,13 @@
 <div class="panel" id="menu">
   <h1>اهرب من الظل</h1>
   <p class="lead">حرّك الشخصية بالأسهم أو <b>W A S D</b>، أو اسحب بإصبعك على الشاشة.<br>
-  اجمع الجواهر لترتقي بالمستويات قبل أن يلحق بك الظل. التقط <b>الجليد</b> لتجميده و<b>الدرع</b> ليحميك من لمسة واحدة، واضغط <b>مسافة</b> (أو زر ⚡) للاندفاع، و<b>E</b> (أو زر ✦) لنبضة نور تدفع الظل للخلف وتكشف الجواهر البعيدة.</p>
+  اجمع الجواهر لترتقي بالمستويات قبل أن يلحق بك الظل. التقط <b>الجليد</b> لتجميده و<b>الدرع</b> ليحميك من لمسة واحدة و<b>الساعة ⏳</b> لإبطائه، واضغط <b>مسافة</b> (أو زر ⚡) للاندفاع، و<b>E</b> (أو زر ✦) لنبضة نور تدفع الظل للخلف وتكشف الجواهر البعيدة.</p>
   <div class="row">
     <button class="main" id="startBtn">ابدأ</button>
     <button class="main alt" id="shopBtn">المتجر</button>
   </div>
+  <button class="main maze sm" id="mazeBtn">🧩 أرض المتاهة</button>
+  <button class="main alt sm" id="hubBtn">🎯 المهام والإنجازات</button>
   <button class="main alt sm" id="installBtn" hidden>⬇ ثبّت كتطبيق</button>
   <div id="menuBest"></div>
   <div id="menuCoins"></div>
@@ -287,6 +332,8 @@
     <button class="main" id="retryBtn">إعادة المحاولة</button>
     <button class="main alt" id="shopBtn2">المتجر</button>
   </div>
+  <button class="main maze sm" id="modeBtn2" hidden>🧩 أرض المتاهة</button>
+  <button class="main alt sm" id="hubBtn2">🎯 المهام والإنجازات</button>
 </div>
 
 
@@ -308,11 +355,22 @@
   <button class="main" id="shopClose">رجوع</button>
 </div>
 
+<div class="panel hidden" id="hub" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
+  <div class="top"><h2 id="hubTitle">المهام والإنجازات</h2><div id="hubCoins">🪙 0</div></div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="hTabDay" role="tab" aria-selected="true">اليوم</button>
+    <button class="tab" id="hTabAch" role="tab" aria-selected="false">الإنجازات</button>
+    <button class="tab" id="hTabMe" role="tab" aria-selected="false">ملفي</button>
+  </div>
+  <div id="hubBody"></div>
+  <button class="main" id="hubClose">رجوع</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <div class="panel hidden" id="installInfo" role="dialog" aria-modal="true" aria-labelledby="installTitle">
   <h2 id="installTitle">ثبّت اللعبة</h2>
   <p class="lead" id="installNote"></p>
   <ol class="steps" id="installSteps"></ol>
-  <a id="apkLink" class="dl" href="escape-shadow.apk" download="escape-shadow.apk" hidden>لم يبدأ التنزيل؟ اضغط هنا</a>
   <button class="main" id="installClose">تمام</button>
 </div>
 
@@ -341,7 +399,7 @@ const el = {
   dash: $('dashBtn'), banner: $('banner'), bannerTitle: $('bannerTitle'), bannerSub: $('bannerSub'),
   shopCoins: $('shopCoins'), shopMsg: $('shopMsg'), skinGrid: $('skinGrid'),
   upgGrid: $('upgGrid'), tabSkins: $('tabSkins'), tabUpg: $('tabUpg'), pulse: $('pulseBtn'),
-  install: $('installBtn'), installInfo: $('installInfo'), installNote: $('installNote'), installSteps: $('installSteps'), apkLink: $('apkLink'),
+  install: $('installBtn'), installInfo: $('installInfo'), installNote: $('installNote'), installSteps: $('installSteps'),
   stCombo: $('stCombo'), stComboLbl: $('stComboLbl'), stComboBox: $('stComboBox'), stTime: $('stTime'),
   stDash: $('stDash'), stSave: $('stSave'), stPulse: $('stPulse'), stIce: $('stIce')
 };
@@ -381,22 +439,35 @@ const DASH = { speed: 760, time: 0.17, cd: 2.4 };
 const PULSE = { cd: 11, radius: 280, dur: 0.7, reveal: 3.4, push: 860, stun: 0.9 };
 
 /* ---------- الترقيات (تُحفظ في localStorage) ---------- */
+const PRICE_MULT = 60;                                  // كل الأسعار ×60
+const fmtN = n => Math.round(n).toLocaleString('en-US');   // 2400 → 2,400
 const MAX_UPG = 5;
 const f1 = v => (Math.round(v * 10) / 10).toString();
+// base = سعر المستوى الأول قبل المضاعفة. سعر كل مستوى = base × PRICE_MULT × 2^المستوى (يتضاعف مع كل ترقية)
 const UPGRADES = [
-  { id: 'dash', icon: '⚡', name: 'شحن الاندفاع', rgb: '125,249,255', costs: [40, 80, 130, 200, 300],
+  { id: 'dash', icon: '⚡', name: 'شحن الاندفاع', rgb: '125,249,255', base: 40,
     label: 'يقلّل زمن إعادة الشحن',
     val: l => DASH.cd * (1 - 0.09 * l), show: l => f1(DASH.cd * (1 - 0.09 * l)) + ' ث' },
-  { id: 'combo', icon: '🔥', name: 'مهلة الكومبو', rgb: '255,216,107', costs: [40, 80, 130, 200, 300],
+  { id: 'combo', icon: '🔥', name: 'مهلة الكومبو', rgb: '255,216,107', base: 40,
     label: 'مهلة أطول بين الجواهر',
     val: l => COMBO_TIME + 0.3 * l, show: l => f1(COMBO_TIME + 0.3 * l) + ' ث' },
-  { id: 'shield', icon: '🛡', name: 'حصانة الدرع', rgb: '255,226,140', costs: [45, 90, 140, 210, 310],
+  { id: 'shield', icon: '🛡', name: 'حصانة الدرع', rgb: '255,226,140', base: 45,
     label: 'حماية أطول بعد تحطّم الدرع',
     val: l => 1.4 + 0.4 * l, show: l => f1(1.4 + 0.4 * l) + ' ث' },
-  { id: 'pulse', icon: '✦', name: 'نبضة النور', rgb: '190,215,255', costs: [50, 90, 150, 230, 340],
+  { id: 'pulse', icon: '✦', name: 'نبضة النور', rgb: '190,215,255', base: 50,
     label: 'شحن أسرع ومدى أوسع',
-    val: l => PULSE.cd - 1.2 * l, show: l => f1(PULSE.cd - 1.2 * l) + ' ث، المدى +' + 6 * l + '٪' }
+    val: l => PULSE.cd - 1.2 * l, show: l => f1(PULSE.cd - 1.2 * l) + ' ث، المدى +' + 6 * l + '٪' },
+  { id: 'magnet', icon: '🧲', name: 'مغناطيس الجواهر', rgb: '109,255,176', base: 55,
+    label: 'يلتقط الجواهر من مسافة أبعد',
+    val: l => 10 * l, show: l => l ? '+' + 10 * l + ' بكسل' : 'بدون' },
+  { id: 'freeze', icon: '❄', name: 'جليد ممتد', rgb: '159,214,255', base: 60,
+    label: 'يطيل تجميد الظل عند التقاط الجليد',
+    val: l => 0.4 * l, show: l => f1(FREEZE_TIME + 0.4 * l) + ' ث' },
+  { id: 'coin', icon: '🪙', name: 'حصاد العملات', rgb: '255,196,80', base: 70,
+    label: 'عملات أكثر من كل جوهرة',
+    val: l => 0.1 * l, show: l => '+' + 10 * l + '٪' }
 ];
+const upgCost = (u, lv) => u.base * PRICE_MULT * Math.pow(2, lv);
 
 // ألوان كل مستوى (تتبدّل تدريجيًا عند الارتقاء)
 const THEMES = [
@@ -411,11 +482,11 @@ const THEMES = [
 /* ---------- الشخصيات (المتجر) ---------- */
 const SKINS = [
   { id: 'nur',      name: 'نور',   price: 0,   shape: 'circle',  c: ['#ffffff', '#aef6ff', '#3fd3f0'], glow: '#7df9ff', rgb: '125,249,255', perk: 'الشخصية الأساسية', trail: 'glow', trailName: 'وهج مضيء' },
-  { id: 'jamr',     name: 'جمر',   price: 60,  shape: 'drop',    c: ['#fff3d6', '#ffb26b', '#ff5a36'], glow: '#ff7a45', rgb: '255,122,69',  perk: 'تسارع أعلى عند الحركة', accel: 1.2, trail: 'ember', trailName: 'شرر وجمر متطاير' },
-  { id: 'zumurrud', name: 'زمرّد', price: 120, shape: 'diamond', c: ['#eafff3', '#7dffb4', '#10c26a'], glow: '#4dffa0', rgb: '77,255,160',  perk: 'مغناطيس يجذب الجواهر القريبة', magnet: 34, trail: 'gem', trailName: 'شظايا زمردية' },
-  { id: 'najma',    name: 'نجمة',  price: 200, shape: 'star',    c: ['#ffffff', '#e0b8ff', '#8a3ffc'], glow: '#b66bff', rgb: '182,107,255', perk: 'يطول تجميد الظل ثانية إضافية', freezeBonus: 1, trail: 'star', trailName: 'غبار نجمي' },
-  { id: 'dhahab',   name: 'ذهب',   price: 300, shape: 'square',  c: ['#fff8dc', '#ffd86b', '#d99a14'], glow: '#ffd86b', rgb: '255,216,107', perk: 'عملات أكثر بنسبة ٥٠٪', coinMul: 1.5, trail: 'gold', trailName: 'بريق ذهبي' },
-  { id: 'shabah',   name: 'شبح',   price: 450, shape: 'ghost',   c: ['#ffffff', '#e6ecff', '#9aa6d6'], glow: '#cfd8ff', rgb: '207,216,255', perk: 'حجم أصغر فيصعب اصطياده', radius: 0.78, trail: 'mist', trailName: 'أثر ضبابي' }
+  { id: 'jamr',     name: 'جمر',   price: 60 * PRICE_MULT,  shape: 'drop',    c: ['#fff3d6', '#ffb26b', '#ff5a36'], glow: '#ff7a45', rgb: '255,122,69',  perk: 'تسارع أعلى عند الحركة', accel: 1.2, trail: 'ember', trailName: 'شرر وجمر متطاير' },
+  { id: 'zumurrud', name: 'زمرّد', price: 120 * PRICE_MULT, shape: 'diamond', c: ['#eafff3', '#7dffb4', '#10c26a'], glow: '#4dffa0', rgb: '77,255,160',  perk: 'مغناطيس يجذب الجواهر القريبة', magnet: 34, trail: 'gem', trailName: 'شظايا زمردية' },
+  { id: 'najma',    name: 'نجمة',  price: 200 * PRICE_MULT, shape: 'star',    c: ['#ffffff', '#e0b8ff', '#8a3ffc'], glow: '#b66bff', rgb: '182,107,255', perk: 'يطول تجميد الظل ثانية إضافية', freezeBonus: 1, trail: 'star', trailName: 'غبار نجمي' },
+  { id: 'dhahab',   name: 'ذهب',   price: 300 * PRICE_MULT, shape: 'square',  c: ['#fff8dc', '#ffd86b', '#d99a14'], glow: '#ffd86b', rgb: '255,216,107', perk: 'عملات أكثر بنسبة ٥٠٪', coinMul: 1.5, trail: 'gold', trailName: 'بريق ذهبي' },
+  { id: 'shabah',   name: 'شبح',   price: 450 * PRICE_MULT, shape: 'ghost',   c: ['#ffffff', '#e6ecff', '#9aa6d6'], glow: '#cfd8ff', rgb: '207,216,255', perk: 'حجم أصغر فيصعب اصطياده', radius: 0.78, trail: 'mist', trailName: 'أثر ضبابي' }
 ];
 
 /* ---------- الحالة ---------- */
@@ -437,9 +508,9 @@ let pulseCd = 0, revealT = 0, shadowStun = 0;
 let trailAcc = 0, ghostT = 0, comboBeat = 0, comboWarned = false, bestCombo = 0;
 let shopTab = 'skins';
 const waves = [];
-const newStats = () => ({ maxCombo: 0, dashes: 0, saves: 0, pulses: 0, ice: 0, time: 0 });
+const newStats = () => ({ maxCombo: 0, dashes: 0, saves: 0, pulses: 0, ice: 0, slow: 0, time: 0 });
 let stats = newStats();
-let upg = { dash: 0, combo: 0, shield: 0, pulse: 0 };
+let upg = { dash: 0, combo: 0, shield: 0, pulse: 0, magnet: 0, freeze: 0, coin: 0 };
 let lungeWarn = 0, lungeT = 0, lungeCd = 8;
 let themeFrom = THEMES[0], themeTo = THEMES[0], themeT = 1;
 let shopOpen = false, shopFrom = 'menu', overAt = 0;
@@ -475,6 +546,9 @@ const comboTime   = () => upgVal('combo');
 const shieldInv   = () => upgVal('shield');
 const pulseCdMax  = () => upgVal('pulse');
 const pulseRadius = () => PULSE.radius * (1 + 0.06 * upg.pulse);
+const magnetBonus = () => upgVal('magnet');                // بكسل إضافية لمدى الالتقاط
+const freezeBonusUpg = () => upgVal('freeze');             // ثوانٍ إضافية للتجميد
+const coinBoost = () => 1 + upgVal('coin');                // مضاعف العملات
 
 /* ---------- الصوت (Web Audio) ---------- */
 let ac = null, muted = false;
@@ -541,7 +615,8 @@ const sfx = {
   shield() { tone(440, 0.3, 'sine', 0.14, 880); tone(660, 0.3, 'triangle', 0.1, 1320, 0.08); },
   crack() { tone(800, 0.25, 'square', 0.12, 180); tone(300, 0.4, 'sawtooth', 0.1, 70); },
   buy()   { tone(880, 0.1, 'square', 0.08); tone(1320, 0.2, 'square', 0.08, null, 0.09); },
-  deny()  { tone(200, 0.18, 'square', 0.08, 140); }
+  deny()  { tone(200, 0.18, 'square', 0.08, 140); },
+  slow()  { tone(880, 0.5, 'sine', 0.12, 220); tone(440, 0.6, 'triangle', 0.08, 110, 0.05); noise(0.05, 0.04, 6000, 0.02); noise(0.05, 0.04, 6000, 0.22); noise(0.05, 0.04, 6000, 0.42); }
 };
 
 /* ---------- الجسيمات ---------- */
@@ -777,20 +852,633 @@ function resize() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   vigNormal = makeVignette('0,0,6', 0.92);
   vigDanger = makeVignette('190,10,70', 0.75);
-  player.x = clamp(player.x, pR, W - pR);
-  player.y = clamp(player.y, pR, H - pR);
-  shadow.x = clamp(shadow.x, SHADOW.r, W - SHADOW.r);
-  shadow.y = clamp(shadow.y, SHADOW.r, H - SHADOW.r);
+  if (!mz.on) {
+    player.x = clamp(player.x, pR, W - pR);
+    player.y = clamp(player.y, pR, H - pR);
+    shadow.x = clamp(shadow.x, sR, W - sR);
+    shadow.y = clamp(shadow.y, sR, H - sR);
+  }
 }
 addEventListener('resize', resize);
 
+/* =====================================================================
+   🧩 أرض المتاهة — طور المستوى 51 فما فوق
+   متاهة كبيرة بجدران صلبة + كاميرا تتبّع + شخصيات أصغر + ظل بسرعة 40%
+   ===================================================================== */
+const MAZE = {
+  unlockLevel: 51,      // يُتاح الطور عند بلوغ هذا المستوى (51 = بعد تجاوز المستوى 50)
+  cols: 40, rows: 40,   // حجم المتاهة بالخانات (40×40 = 1600 خانة)
+  cell: 100,            // حجم الخانة بوحدات العالم
+  wall: 10,             // سماكة الجدار
+  loops: 0.10,          // نسبة الجدران المفتوحة عمدًا لصنع حلقات (تمنع الطرق المسدودة القاتلة)
+  charScale: 0.6,       // تصغير اللاعب والظل
+  itemScale: 0.8,       // تصغير الجواهر وأيقونات القوى
+  shadowSpeed: 0.4,     // سرعة الظل = 40% من العادية (إبطاء 60%)
+  levelBonus: 25,       // مكافأة الارتقاء داخل المتاهة (بدل 5 × المستوى)
+  minimap: true         // خريطة مصغّرة للمناطق التي استكشفتها
+};
+let nextMode = 'classic';                 // classic | maze
+let gemsBase = 0;                         // جواهر افتراضية تجعل المتاهة تبدأ من المستوى 51
+let charK = 1, sR = SHADOW.r;             // مقياس الشخصيات ونصف قطر الظل الحالي
+let maxLevel = 0, mazeBest = 0;           // أعلى مستوى وصل إليه اللاعب، وأعلى نتيجة في المتاهة
+try {
+  maxLevel = parseInt(localStorage.getItem('sh_maxlevel'), 10) || 0;
+  mazeBest = parseInt(localStorage.getItem('sh_mazebest'), 10) || 0;
+} catch (e) {}
+const mz = { on: false, H: null, V: null, dist: null, q: null, vis: null, pc: -1, W: 0, Hh: 0, mm: null, mmx: null };
+const cam = { x: 0, y: 0, zoom: 1 };
+
+const gemsEff = () => gemsCount + gemsBase;
+const ik = () => mz.on ? MAZE.itemScale : 1;
+const mcx = x => clamp(Math.floor(x / MAZE.cell), 0, MAZE.cols - 1);
+const mcy = y => clamp(Math.floor(y / MAZE.cell), 0, MAZE.rows - 1);
+const mazeUnlocked = () => maxLevel >= MAZE.unlockLevel || levelOf(best) >= MAZE.unlockLevel;   // يحترم تقدّم اللاعب القديم
+function noteLevel(l) {                                  // يحفظ أعلى مستوى (لفتح الطور)
+  if (l > maxLevel) { maxLevel = l; store('sh_maxlevel', l); }
+}
+
+/* ---------- توليد المتاهة: DFS + حلقات إضافية ---------- */
+function mazeGenerate() {
+  const { cols, rows } = MAZE;
+  const Hh = new Uint8Array((rows + 1) * cols).fill(1);    // جدران أفقية (الصف r = الخط y=r)
+  const Vv = new Uint8Array(rows * (cols + 1)).fill(1);    // جدران رأسية (العمود c = الخط x=c)
+  const seen = new Uint8Array(cols * rows);
+  const stack = [(rows >> 1) * cols + (cols >> 1)];
+  seen[stack[0]] = 1;
+  while (stack.length) {
+    const cur = stack[stack.length - 1], c = cur % cols, r = (cur / cols) | 0, nb = [];
+    if (c > 0 && !seen[cur - 1]) nb.push(0);
+    if (c < cols - 1 && !seen[cur + 1]) nb.push(1);
+    if (r > 0 && !seen[cur - cols]) nb.push(2);
+    if (r < rows - 1 && !seen[cur + cols]) nb.push(3);
+    if (!nb.length) { stack.pop(); continue; }
+    const d = nb[(Math.random() * nb.length) | 0];
+    let n;
+    if (d === 0)      { Vv[r * (cols + 1) + c] = 0;     n = cur - 1; }
+    else if (d === 1) { Vv[r * (cols + 1) + c + 1] = 0; n = cur + 1; }
+    else if (d === 2) { Hh[r * cols + c] = 0;           n = cur - cols; }
+    else              { Hh[(r + 1) * cols + c] = 0;     n = cur + cols; }
+    seen[n] = 1; stack.push(n);
+  }
+  for (let r = 0; r < rows; r++) for (let c = 1; c < cols; c++) {
+    const i = r * (cols + 1) + c; if (Vv[i] && Math.random() < MAZE.loops) Vv[i] = 0;
+  }
+  for (let r = 1; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const i = r * cols + c; if (Hh[i] && Math.random() < MAZE.loops) Hh[i] = 0;
+  }
+  mz.H = Hh; mz.V = Vv;
+}
+// هل الخانة i مفتوحة نحو الاتجاه d؟ (0 يسار، 1 يمين، 2 أعلى، 3 أسفل)
+function mzOpen(i, d) {
+  const cols = MAZE.cols, c = i % cols, r = (i / cols) | 0;
+  return d === 0 ? !mz.V[r * (cols + 1) + c] : d === 1 ? !mz.V[r * (cols + 1) + c + 1]
+       : d === 2 ? !mz.H[r * cols + c] : !mz.H[(r + 1) * cols + c];
+}
+const mzNb = (i, d) => d === 0 ? i - 1 : d === 1 ? i + 1 : d === 2 ? i - MAZE.cols : i + MAZE.cols;
+
+// خريطة المسافات (بالخانات) من اللاعب: يتبعها الظل ويُختار منها موضع الجواهر
+function mazeBFS(src) {
+  const out = mz.dist, q = mz.q;
+  out.fill(-1);
+  let h = 0, t = 0; q[t++] = src; out[src] = 0;
+  while (h < t) {
+    const i = q[h++];
+    for (let d = 0; d < 4; d++) if (mzOpen(i, d)) {
+      const n = mzNb(i, d);
+      if (out[n] < 0) { out[n] = out[i] + 1; q[t++] = n; }
+    }
+  }
+}
+function mazeRefresh(force) {
+  const pc = mcy(player.y) * MAZE.cols + mcx(player.x);
+  if (pc === mz.pc && !force) return;
+  mz.pc = pc;
+  mazeBFS(pc);
+  const c0 = pc % MAZE.cols, r0 = (pc / MAZE.cols) | 0;          // يكشف ما حوله على الخريطة المصغّرة
+  for (let r = Math.max(0, r0 - 2); r <= Math.min(MAZE.rows - 1, r0 + 2); r++)
+    for (let c = Math.max(0, c0 - 2); c <= Math.min(MAZE.cols - 1, c0 + 2); c++) {
+      const i = r * MAZE.cols + c;
+      if (!mz.vis[i]) { mz.vis[i] = 1; mazeMiniCell(i); }
+    }
+}
+function mazeMiniCell(i) {
+  if (!mz.mmx) return;
+  const cols = MAZE.cols, c = i % cols, r = (i / cols) | 0, g = mz.mmx, s = 3, x = c * s, y = r * s;
+  g.fillStyle = 'rgba(125,249,255,.10)'; g.fillRect(x, y, s, s);
+  g.fillStyle = 'rgba(200,235,255,.9)';
+  if (mz.H[r * cols + c]) g.fillRect(x, y, s, 1);
+  if (mz.H[(r + 1) * cols + c]) g.fillRect(x, y + s - 1, s, 1);
+  if (mz.V[r * (cols + 1) + c]) g.fillRect(x, y, 1, s);
+  if (mz.V[r * (cols + 1) + c + 1]) g.fillRect(x + s - 1, y, 1, s);
+}
+
+/* ---------- الاصطدام بالجدران (دائرة ضد مستطيلات) ---------- */
+function mzPush(o, r, e, x0, y0, x1, y1) {
+  const px = clamp(o.x, x0, x1), py = clamp(o.y, y0, y1);
+  const dx = o.x - px, dy = o.y - py, d2 = dx * dx + dy * dy;
+  if (d2 >= r * r) return false;
+  let nx, ny, push;
+  if (d2 > 1e-8) { const d = Math.sqrt(d2); nx = dx / d; ny = dy / d; push = r - d; }
+  else {                                                   // المركز داخل الجدار: اخرج من أقرب حافة
+    const l = o.x - x0, rt = x1 - o.x, t = o.y - y0, b = y1 - o.y, m = Math.min(l, rt, t, b);
+    if (m === l) { nx = -1; ny = 0; push = l + r; } else if (m === rt) { nx = 1; ny = 0; push = rt + r; }
+    else if (m === t) { nx = 0; ny = -1; push = t + r; } else { nx = 0; ny = 1; push = b + r; }
+  }
+  o.x += nx * push; o.y += ny * push;
+  const vn = o.vx * nx + o.vy * ny;                        // ألغِ مركّبة السرعة داخل الجدار (انزلاق)
+  if (vn < 0) { o.vx -= (1 + e) * vn * nx; o.vy -= (1 + e) * vn * ny; }
+  return true;
+}
+function mazeCollide(o, r, e) {
+  const { cols, rows, cell } = MAZE, hw = MAZE.wall / 2;
+  for (let pass = 0; pass < 2; pass++) {
+    const c0 = mcx(o.x), r0 = mcy(o.y);
+    let hit = false;
+    for (let rr = r0; rr <= r0 + 1; rr++) for (let cc = c0 - 1; cc <= c0 + 1; cc++) {
+      if (cc < 0 || cc >= cols || rr > rows || !mz.H[rr * cols + cc]) continue;
+      if (mzPush(o, r, e, cc * cell - hw, rr * cell - hw, (cc + 1) * cell + hw, rr * cell + hw)) hit = true;
+    }
+    for (let rr = r0 - 1; rr <= r0 + 1; rr++) for (let cc = c0; cc <= c0 + 1; cc++) {
+      if (rr < 0 || rr >= rows || cc > cols || !mz.V[rr * (cols + 1) + cc]) continue;
+      if (mzPush(o, r, e, cc * cell - hw, rr * cell - hw, cc * cell + hw, (rr + 1) * cell + hw)) hit = true;
+    }
+    if (!hit) break;
+  }
+}
+// حركة بخطوات صغيرة كي لا يخترق أي جسم الجدار حتى أثناء الاندفاع
+function mazeStep(o, r, e, dt) {
+  const sp = Math.hypot(o.vx, o.vy), n = clamp(Math.ceil(sp * dt / (r * 0.5)), 1, 16), h = dt / n;
+  for (let i = 0; i < n; i++) { o.x += o.vx * h; o.y += o.vy * h; mazeCollide(o, r, e); }
+  o.x = clamp(o.x, r, mz.W - r); o.y = clamp(o.y, r, mz.Hh - r);
+}
+
+/* ---------- الظل: يتبع أقصر مسار داخل الممرات ---------- */
+function mazeShadowTarget() {
+  const cols = MAZE.cols, cell = MAZE.cell;
+  const si = mcy(shadow.y) * cols + mcx(shadow.x), d0 = mz.dist[si];
+  const ahead = { x: player.x + player.vx * 0.12, y: player.y + player.vy * 0.12 };
+  if (d0 <= 0) return ahead;                                 // في خانة اللاعب نفسها: مطاردة مباشرة
+  let nb = -1, bd = d0;
+  for (let d = 0; d < 4; d++) if (mzOpen(si, d)) {
+    const n = mzNb(si, d);
+    if (mz.dist[n] >= 0 && mz.dist[n] < bd) { bd = mz.dist[n]; nb = n; }
+  }
+  if (nb < 0) return ahead;
+  if (bd === 0) return ahead;                                // الخانة التالية هي خانة اللاعب
+  return { x: (nb % cols + 0.5) * cell, y: ((nb / cols | 0) + 0.5) * cell };
+}
+// الخطر يُقاس بطول المسار (لا بالخط المستقيم عبر الجدار)
+function mazeDangerDist(dist) {
+  const d = mz.dist[mcy(shadow.y) * MAZE.cols + mcx(shadow.x)];
+  return d < 0 ? dist : Math.max(dist, d * MAZE.cell * 0.8);
+}
+
+/* ---------- الجواهر والقوى داخل المتاهة ---------- */
+function mazePick(minD, maxD, minFromShadow) {
+  const cols = MAZE.cols, n = cols * MAZE.rows;
+  const si = mcy(shadow.y) * cols + mcx(shadow.x), sc = si % cols, sr = (si / cols) | 0;
+  for (let lo = minD; lo >= 1; lo = lo > 3 ? lo - 3 : lo - 1) {
+    const c = [];
+    for (let i = 0; i < n; i++) {
+      const d = mz.dist[i];
+      if (d >= lo && d <= maxD && Math.max(Math.abs(i % cols - sc), Math.abs(((i / cols) | 0) - sr)) >= minFromShadow) c.push(i);
+    }
+    if (c.length) return c[(Math.random() * c.length) | 0];
+  }
+  return mz.pc;
+}
+function mazePos(i) {
+  const cols = MAZE.cols, cell = MAZE.cell;
+  return { x: (i % cols + 0.5 + rand(-0.2, 0.2)) * cell, y: ((i / cols | 0) + 0.5 + rand(-0.2, 0.2)) * cell };
+}
+function mazeSpawnGem() {
+  const i = mazePick(8, 24, 4), p = mazePos(i), d = mz.dist[i];
+  const hues = [175, 290, 45, 330, 140, 210];
+  const ttl = clamp(d * MAZE.cell / (PLAYER.maxSpeed * 0.55) + 6, 12, 70);   // مهلة تناسب طول الطريق
+  gem = { x: p.x, y: p.y, h: hues[Math.floor(Math.random() * hues.length)], born: time, phase: rand(0, TAU), ttl, left: ttl };
+}
+function mazeSpawnPower() {
+  const p = mazePos(mazePick(5, 16, 3)), life = POWER_LIFE * 2.2;
+  power = { x: p.x, y: p.y, life, max: life, born: time, kind: pickPowerKind() };
+}
+
+/* ---------- بدء جولة المتاهة ---------- */
+function mazeSetup() {
+  const { cols, rows, cell } = MAZE;
+  gemsBase = (MAZE.unlockLevel - 1) * LEVEL_STEP;            // تبدأ من المستوى 51
+  level = levelOf(gemsBase);
+  themeFrom = themeTo = THEMES[(level - 1) % THEMES.length]; themeT = 1;
+  mazeGenerate();
+  mz.W = cols * cell; mz.Hh = rows * cell;
+  mz.dist = new Int16Array(cols * rows); mz.q = new Int32Array(cols * rows); mz.vis = new Uint8Array(cols * rows);
+  mz.mm = document.createElement('canvas'); mz.mm.width = cols * 3; mz.mm.height = rows * 3; mz.mmx = mz.mm.getContext('2d');
+  const sc = (rows >> 1) * cols + (cols >> 1);
+  player.x = (sc % cols + 0.5) * cell; player.y = ((sc / cols | 0) + 0.5) * cell;
+  player.vx = player.vy = 0;
+  mazeRefresh(true);
+  let cand = [], far = sc;
+  for (let i = 0; i < cols * rows; i++) { if (mz.dist[i] >= 26 && mz.dist[i] <= 38) cand.push(i); if (mz.dist[i] > mz.dist[far]) far = i; }
+  const si = cand.length ? cand[(Math.random() * cand.length) | 0] : far;
+  shadow.x = (si % cols + 0.5) * cell; shadow.y = ((si / cols | 0) + 0.5) * cell;
+  shadow.vx = shadow.vy = 0; shadow.appear = 0;
+  mazeCamera(0, true);
+  showBanner('أرض المتاهة 🧩', 'المستوى ' + level + ' — الظل أبطأ لكنه لا يتوقف');
+}
+
+/* ---------- الكاميرا (تتبّع ناعم مع استشراف بسيط) ---------- */
+const mazeZoom = () => clamp(Math.min(W, H) / (MAZE.cell * 5.2), 0.62, 1.05);
+function mazeCamera(dt, snap) {
+  const z = mazeZoom();
+  cam.zoom = snap ? z : lerp(cam.zoom, z, 1 - Math.exp(-4 * dt));
+  const vw = W / cam.zoom, vh = H / cam.zoom, pad = 60;
+  const lx = clamp(player.vx * 0.25, -70, 70), ly = clamp(player.vy * 0.25, -70, 70);
+  let tx = player.x + lx - vw / 2, ty = player.y + ly - (H / 2 + 28) / cam.zoom;
+  tx = vw >= mz.W + pad * 2 ? (mz.W - vw) / 2 : clamp(tx, -pad, mz.W - vw + pad);
+  ty = vh >= mz.Hh + pad * 2 ? (mz.Hh - vh) / 2 : clamp(ty, -pad, mz.Hh - vh + pad);
+  if (snap) { cam.x = tx; cam.y = ty; return; }
+  const k = 1 - Math.exp(-6.5 * dt);
+  cam.x += (tx - cam.x) * k; cam.y += (ty - cam.y) * k;
+}
+
+/* ---------- الرسم ---------- */
+function drawMaze() {
+  const th = themeMix(), { cols, rows, cell, wall } = MAZE;
+  const vw = W / cam.zoom, vh = H / cam.zoom;
+  const c0 = Math.max(0, Math.floor(cam.x / cell) - 1), c1 = Math.min(cols - 1, Math.floor((cam.x + vw) / cell) + 1);
+  const r0 = Math.max(0, Math.floor(cam.y / cell) - 1), r1 = Math.min(rows - 1, Math.floor((cam.y + vh) / cell) + 1);
+  ctx.save();
+  ctx.beginPath();
+  for (let r = r0; r <= r1 + 1 && r <= rows; r++) for (let c = c0; c <= c1; c++)
+    if (mz.H[r * cols + c]) { ctx.moveTo(c * cell, r * cell); ctx.lineTo((c + 1) * cell, r * cell); }
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1 + 1 && c <= cols; c++)
+    if (mz.V[r * (cols + 1) + c]) { ctx.moveTo(c * cell, r * cell); ctx.lineTo(c * cell, (r + 1) * cell); }
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = `rgba(${rgb(th.grid)},0.13)`; ctx.lineWidth = wall + 18; ctx.stroke();   // توهّج
+  ctx.strokeStyle = `rgba(${rgb(th.grid)},0.95)`; ctx.lineWidth = wall; ctx.stroke();        // حافة نيون
+  ctx.strokeStyle = `rgba(${rgb(th.bot)},0.94)`; ctx.lineWidth = wall - 4; ctx.stroke();      // جوف داكن
+  ctx.restore();
+}
+// عند نبضة النور: يُرسم أقصر مسار حقيقي إلى الجوهرة عبر الممرات
+function drawMazePath(f) {
+  if (!gem) return;
+  const cols = MAZE.cols, cell = MAZE.cell;
+  let i = mcy(gem.y) * cols + mcx(gem.x), d = mz.dist[i];
+  if (d < 0 || d > 400) return;
+  const pts = [{ x: gem.x, y: gem.y }];
+  while (d > 0) {
+    let nx = -1;
+    for (let k = 0; k < 4; k++) if (mzOpen(i, k) && mz.dist[mzNb(i, k)] === d - 1) { nx = mzNb(i, k); break; }
+    if (nx < 0) break;
+    i = nx; d--; pts.push({ x: (i % cols + 0.5) * cell, y: ((i / cols | 0) + 0.5) * cell });
+  }
+  pts.push({ x: player.x, y: player.y });
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = `hsla(${gem.h},100%,75%,${0.75 * f})`; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.setLineDash([2, 11]); ctx.lineDashOffset = -time * 50;
+  ctx.beginPath();
+  pts.forEach((p, k) => k ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+  ctx.stroke();
+  ctx.restore();
+}
+function gk(o, fn) {                                        // رسم الجواهر/القوى بحجم أصغر داخل المتاهة
+  if (!mz.on) { fn(o); return; }
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(MAZE.itemScale, MAZE.itemScale); ctx.translate(-o.x, -o.y);
+  fn(o); ctx.restore();
+}
+function drawMiniMap() {
+  if (!MAZE.minimap || !mz.on || !mz.mm || state === 'menu') return;
+  const s = 96, x = 12, y = H - s - 74, kx = s / mz.W, ky = s / mz.Hh;
+  ctx.save();
+  ctx.fillStyle = 'rgba(5,3,13,.62)'; ctx.fillRect(x - 3, y - 3, s + 6, s + 6);
+  ctx.strokeStyle = 'rgba(125,249,255,.35)'; ctx.lineWidth = 1; ctx.strokeRect(x - 3, y - 3, s + 6, s + 6);
+  ctx.drawImage(mz.mm, x, y, s, s);
+  const seen = o => revealT > 0 || mz.vis[mcy(o.y) * MAZE.cols + mcx(o.x)];
+  if (gem && seen(gem)) { ctx.fillStyle = '#ffd86b'; ctx.beginPath(); ctx.arc(x + gem.x * kx, y + gem.y * ky, 2.4, 0, TAU); ctx.fill(); }
+  if (shadow.appear > 0.3 && seen(shadow)) { ctx.fillStyle = '#b66bff'; ctx.beginPath(); ctx.arc(x + shadow.x * kx, y + shadow.y * ky, 3, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = '#7df9ff'; ctx.beginPath(); ctx.arc(x + player.x * kx, y + player.y * ky, 2.6, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+/* ---------- واجهة الطور (القائمة وشاشة النهاية) ---------- */
+const mzUI = { btn: $('mazeBtn'), mode2: $('modeBtn2') };
+function updateMazeUI() {
+  const un = mazeUnlocked();
+  mzUI.btn.disabled = !un;
+  mzUI.btn.textContent = un ? '🧩 أرض المتاهة' : '🔒 أرض المتاهة (المستوى ' + MAZE.unlockLevel + ')';
+  mzUI.btn.title = un ? '' : 'أعلى مستوى وصلت إليه: ' + Math.max(maxLevel, levelOf(best));
+  if (mz.on) { mzUI.mode2.hidden = false; mzUI.mode2.textContent = '↩ الطور الكلاسيكي'; }
+  else { mzUI.mode2.hidden = !un; mzUI.mode2.textContent = '🧩 أرض المتاهة'; }
+}
+mzUI.btn.addEventListener('click', () => { if (!mazeUnlocked()) return; nextMode = 'maze'; startGame(); });
+mzUI.mode2.addEventListener('click', () => {
+  if (!mz.on && !mazeUnlocked()) return;
+  nextMode = mz.on ? 'classic' : 'maze'; startGame();
+});
+// Enter/Space على هذين الزرين يفعّل الزر فقط (لا يبدأ جولة ثانية من مستمع لوحة المفاتيح العام)
+addEventListener('keydown', e => {
+  const a = document.activeElement;
+  if ((e.code === 'Enter' || e.code === 'Space') && a && (a.id === 'mazeBtn' || a.id === 'modeBtn2')) e.stopPropagation();
+}, true);
+
+/* =====================================================================
+   🎯 الإصدار 2.0 — الساعة البطيئة ⏳ + المهام اليومية + مكافأة الدخول + الإنجازات + ملف اللاعب
+   ===================================================================== */
+const ES_BUILD = '2.0.0';
+const SLOW = { time: 6, factor: 0.5 };                   // الساعة البطيئة: 6 ثوانٍ بنصف السرعة
+let slowT = 0;
+function pickPowerKind() {                               // 32% درع (إن لم يكن معك) · 34% ساعة · الباقي جليد
+  const r = Math.random();
+  return (!shield && r < 0.32) ? 'shield' : (r < 0.66 ? 'slow' : 'ice');
+}
+
+/* ---------- الحفظ ---------- */
+const hubLoad = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : def; } catch (e) { return def; } };
+const LIFE0 = { runs: 0, gems: 0, time: 0, bestCombo: 0, bestLevel: 0, bestRun: 0, bestTime: 0, dashes: 0, pulses: 0, saves: 0,
+                ice: 0, slow: 0, coinsEarned: 0, mazeRuns: 0, mazeGems: 0, skinsBought: 0, upgBought: 0, missionsDone: 0 };
+const life = Object.assign({}, LIFE0);
+{ const sv = hubLoad('sh_life', {}); for (const k in LIFE0) life[k] = Math.max(0, Number(sv[k]) || 0); }
+const ach = hubLoad('sh_ach', {});
+let daily = hubLoad('sh_daily', null);
+const streak = Object.assign({ last: '', count: 0 }, hubLoad('sh_streak', {}));
+streak.count = Math.max(0, Number(streak.count) || 0);
+let hubDirty = false, hubAcc = 0;
+function hubFlush() {
+  if (!hubDirty) return;
+  hubDirty = false;
+  try {
+    localStorage.setItem('sh_life', JSON.stringify(life));
+    localStorage.setItem('sh_ach', JSON.stringify(ach));
+    localStorage.setItem('sh_daily', JSON.stringify(daily));
+    localStorage.setItem('sh_streak', JSON.stringify(streak));
+  } catch (e) {}
+}
+addEventListener('pagehide', hubFlush);
+addEventListener('blur', hubFlush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hubFlush(); });
+
+/* ---------- التاريخ المحلي ---------- */
+const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const todayKey = () => dkey(new Date());
+const yesterdayKey = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dkey(d); };
+
+/* ---------- إشعارات صغيرة ---------- */
+const toastEl = $('toast'), toastQ = [];
+let toastBusy = false;
+function toast(msg) { toastQ.push(msg); if (!toastBusy) toastNext(); }
+function toastNext() {
+  const m = toastQ.shift();
+  if (!m) { toastBusy = false; return; }
+  toastBusy = true;
+  toastEl.textContent = m; toastEl.classList.add('show');
+  setTimeout(() => { toastEl.classList.remove('show'); setTimeout(toastNext, 260); }, 2600);
+}
+function grantCoins(n) {                                  // مكافآت المهام والإنجازات (لا تُحسب ضمن عملات الجولة)
+  coins += n; life.coinsEarned += n; hubDirty = true;
+  saveCoins(); refreshCoinTexts();
+}
+
+/* ---------- مكافأة الدخول اليومية (سلسلة 7 أيام) ---------- */
+const DAILY_REWARDS = [300, 450, 600, 800, 1000, 1300, 2000];
+const loginClaimable = () => streak.last !== todayKey();
+const nextStreakCount = () => streak.last === yesterdayKey() ? streak.count + 1 : (streak.last === todayKey() ? streak.count : 1);
+function claimLogin() {
+  if (!loginClaimable()) return;
+  streak.count = streak.last === yesterdayKey() ? streak.count + 1 : 1;
+  streak.last = todayKey();
+  const rw = DAILY_REWARDS[(streak.count - 1) % 7];
+  grantCoins(rw); sfx.buy();
+  toast('🎁 مكافأة اليوم ' + streak.count + ': +' + fmtN(rw) + ' 🪙');
+  hubCheck(); hubFlush(); updateHubBadge(); hubRender();
+}
+function updateHubBadge() {
+  const n = loginClaimable();
+  $('hubBtn').classList.toggle('dot', n); $('hubBtn2').classList.toggle('dot', n);
+}
+
+/* ---------- المهام اليومية (3 مهام تُسلَّم مكافآتها فور الإنجاز) ---------- */
+const times = n => n === 1 ? 'مرة واحدة' : n === 2 ? 'مرتين' : n <= 10 ? n + ' مرات' : n + ' مرة';
+const MISSION_POOL = [
+  { id: 'gems',  t: [40, 70, 110], txt: n => `اجمع ${n} جوهرة`,                       rw: n => n * 8 },
+  { id: 'combo', t: [5, 8, 12],    txt: n => `حقق كومبو ${n} متتالية في جولة واحدة`,  rw: n => n * 60 },
+  { id: 'time',  t: [60, 100, 150],txt: n => `انجُ ${n} ثانية في جولة واحدة`,          rw: n => n * 5 },
+  { id: 'dash',  t: [15, 25, 40],  txt: n => `اندفع ${times(n)}`,                        rw: n => n * 20 },
+  { id: 'pulse', t: [4, 7, 10],    txt: n => `أطلق ${n} نبضات نور`,                   rw: n => n * 70 },
+  { id: 'ice',   t: [2, 4, 6],     txt: n => `جمّد الظل ${times(n)}`,                   rw: n => n * 120 },
+  { id: 'saves', t: [1, 2, 3],     txt: n => `أنقذك الدرع ${times(n)}`,                 rw: n => n * 250 },
+  { id: 'slow',  t: [2, 3, 5],     txt: n => n === 2 ? 'التقط ساعتين بطيئتين ⏳' : `التقط ${n} ساعات بطيئة ⏳`,             rw: n => n * 140 },
+  { id: 'level', t: [6, 9, 12],    txt: n => `بلغ المستوى ${n} في جولة واحدة`,        rw: n => n * 70 },
+  { id: 'runs',  t: [3, 5, 8],     txt: n => `العب ${n} جولات`,                       rw: n => n * 90 }
+];
+function dailyEnsure() {
+  const t = todayKey();
+  if (daily && daily.date === t && Array.isArray(daily.missions) && daily.missions.length === 3 &&
+      daily.missions.every(m => MISSION_POOL.some(d => d.id === m.id))) return;
+  const pool = MISSION_POOL.slice();
+  for (let i = pool.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  daily = { date: t, missions: pool.slice(0, 3).map(d => ({ id: d.id, target: d.t[(Math.random() * d.t.length) | 0], prog: 0, done: false })) };
+  hubDirty = true;
+}
+function mTrack(id, v, isBest) {
+  dailyEnsure();
+  for (const m of daily.missions) {
+    if (m.id !== id || m.done) continue;
+    m.prog = isBest ? Math.max(m.prog, v) : m.prog + v;
+    hubDirty = true;
+    if (m.prog >= m.target) {
+      m.done = true; m.prog = m.target;
+      const d = MISSION_POOL.find(x => x.id === id), rw = d.rw(m.target);
+      grantCoins(rw); life.missionsDone++;
+      toast('🎯 مهمة أُنجزت: ' + d.txt(m.target) + '  +' + fmtN(rw) + ' 🪙');
+      sfx.buy(); hubCheck(); hubFlush();
+    }
+  }
+}
+
+/* ---------- الإنجازات (مكافأة تلقائية عند فتحها) ---------- */
+const ACHS = [
+  { id: 'a_first',  ico: '🎮', name: 'البداية',          desc: 'أنهِ جولتك الأولى',                 rw: 200,   p: () => [life.runs, 1] },
+  { id: 'a_gems1',  ico: '💎', name: 'جامع الجواهر',     desc: 'اجمع 100 جوهرة إجمالًا',             rw: 500,   p: () => [life.gems, 100] },
+  { id: 'a_gems2',  ico: '💎', name: 'صائد الجواهر',     desc: 'اجمع 1,000 جوهرة إجمالًا',           rw: 2500,  p: () => [life.gems, 1000] },
+  { id: 'a_gems3',  ico: '💎', name: 'خبير الجواهر',     desc: 'اجمع 5,000 جوهرة إجمالًا',           rw: 10000, p: () => [life.gems, 5000] },
+  { id: 'a_run25',  ico: '🏃', name: 'نفَس طويل',        desc: '25 جوهرة في جولة كلاسيكية واحدة',    rw: 600,   p: () => [life.bestRun, 25] },
+  { id: 'a_run100', ico: '🏃', name: 'عدّاء الظلال',     desc: '100 جوهرة في جولة كلاسيكية واحدة',   rw: 3000,  p: () => [life.bestRun, 100] },
+  { id: 'a_combo10',ico: '🔥', name: 'سلسلة نارية',      desc: 'كومبو 10 متتالية',                   rw: 800,   p: () => [life.bestCombo, 10] },
+  { id: 'a_combo20',ico: '🔥', name: 'لا يُوقَف',        desc: 'كومبو 20 متتالية',                   rw: 2500,  p: () => [life.bestCombo, 20] },
+  { id: 'a_lvl10',  ico: '⭐', name: 'مستوى 10',         desc: 'بلغ المستوى 10',                     rw: 1000,  p: () => [life.bestLevel, 10] },
+  { id: 'a_lvl25',  ico: '🌟', name: 'مستوى 25',         desc: 'بلغ المستوى 25',                     rw: 3500,  p: () => [life.bestLevel, 25] },
+  { id: 'a_lvl51',  ico: '🧩', name: 'بوابة المتاهة',    desc: 'بلغ المستوى 51',                     rw: 12000, p: () => [life.bestLevel, 51] },
+  { id: 'a_time',   ico: '⏱', name: 'صامد',             desc: 'انجُ 3 دقائق في جولة واحدة',         rw: 1500,  p: () => [life.bestTime, 180] },
+  { id: 'a_dash',   ico: '⚡', name: 'سريع كالبرق',      desc: 'اندفع 200 مرة',                      rw: 800,   p: () => [life.dashes, 200] },
+  { id: 'a_pulse',  ico: '✦',  name: 'سيّد النور',       desc: 'أطلق 100 نبضة نور',                  rw: 1000,  p: () => [life.pulses, 100] },
+  { id: 'a_save',   ico: '🛡', name: 'محظوظ',            desc: 'أنقذك الدرع 30 مرة',                 rw: 1200,  p: () => [life.saves, 30] },
+  { id: 'a_ice',    ico: '❄',  name: 'قلب جليدي',        desc: 'جمّد الظل 40 مرة',                   rw: 1200,  p: () => [life.ice, 40] },
+  { id: 'a_slow',   ico: '⏳', name: 'سيّد الزمن',       desc: 'التقط 25 ساعة بطيئة',                rw: 1000,  p: () => [life.slow, 25] },
+  { id: 'a_maze',   ico: '🧩', name: 'ضائع في المتاهة',  desc: 'ادخل طور أرض المتاهة',               rw: 2000,  p: () => [life.mazeRuns, 1] },
+  { id: 'a_shop',   ico: '🛍', name: 'زبون جديد',        desc: 'اشترِ أول شخصية',                    rw: 1500,  p: () => [life.skinsBought, 1] },
+  { id: 'a_upg',    ico: '🔧', name: 'مطوِّر',           desc: 'اشترِ 5 ترقيات',                     rw: 2000,  p: () => [life.upgBought, 5] },
+  { id: 'a_daily',  ico: '📅', name: 'منتظم',            desc: 'أنجز 10 مهام يومية',                 rw: 2500,  p: () => [life.missionsDone, 10] },
+  { id: 'a_streak', ico: '🎁', name: 'سلسلة أسبوع',      desc: 'سجّل دخولك 7 أيام متتالية',          rw: 5000,  p: () => [streak.count, 7] }
+];
+function hubCheck() {
+  for (const a of ACHS) {
+    if (ach[a.id]) continue;
+    const [c, t] = a.p();
+    if (c < t) continue;
+    ach[a.id] = 1; hubDirty = true;
+    grantCoins(a.rw);
+    toast('🏆 إنجاز: ' + a.name + '  +' + fmtN(a.rw) + ' 🪙');
+    sfx.level();
+  }
+}
+
+/* ---------- نقاط الربط مع اللعبة ---------- */
+function hubGem() {
+  life.gems++; if (mz.on) life.mazeGems++;
+  if (combo > life.bestCombo) life.bestCombo = combo;
+  hubDirty = true;
+  mTrack('gems', 1, false); mTrack('combo', combo, true); hubCheck();
+}
+function hubCount(key, mid) { life[key]++; hubDirty = true; mTrack(mid, 1, false); hubCheck(); }
+function hubLevel(l) {
+  if (l > life.bestLevel) { life.bestLevel = l; hubDirty = true; }
+  mTrack('level', l, true); hubCheck();
+}
+function hubTick(dt) {                                    // مرة كل ثانية أثناء اللعب
+  hubAcc += dt;
+  if (hubAcc < 1) return;
+  hubAcc = 0;
+  if (stats.time > life.bestTime) { life.bestTime = stats.time; hubDirty = true; }
+  mTrack('time', stats.time, true); hubCheck();
+  if (hubDirty) hubFlush();
+}
+function hubRunEnd() {
+  life.runs++; life.time += stats.time;
+  if (stats.time > life.bestTime) life.bestTime = stats.time;
+  if (mz.on) life.mazeRuns++; else if (gemsCount > life.bestRun) life.bestRun = gemsCount;
+  hubDirty = true;
+  mTrack('runs', 1, false); mTrack('time', stats.time, true);
+  hubCheck(); hubFlush(); updateHubBadge();
+}
+function hubInit() {                                      // يحتسب تقدّم اللاعب القديم ضمن الإنجازات
+  life.bestLevel = Math.max(life.bestLevel, maxLevel, levelOf(best));
+  life.bestRun = Math.max(life.bestRun, best);
+  life.bestCombo = Math.max(life.bestCombo, bestCombo);
+  hubDirty = true;
+  dailyEnsure(); hubCheck(); updateHubBadge(); hubFlush();
+}
+
+/* ---------- واجهة اللوحة ---------- */
+const hubUI = { panel: $('hub'), body: $('hubBody'), coins: $('hubCoins'), tabs: { day: $('hTabDay'), ach: $('hTabAch'), me: $('hTabMe') } };
+let hubOpen = false, hubFrom = 'menu', hubTab = 'day';
+const hel = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const hbar = (cur, tgt) => { const b = hel('div', 'hbar'), i = document.createElement('i'); i.style.width = (clamp(cur / tgt, 0, 1) * 100).toFixed(1) + '%'; b.appendChild(i); return b; };
+const fmtDur = t => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return h ? h + ' س ' + m + ' د' : m + ' د ' + (t % 60) + ' ث'; };
+const frac = (a, b) => '\u2066' + a + ' / ' + b + '\u2069';   // يثبّت ترتيب «التقدّم / الهدف» داخل النص العربي
+const TITLES = [[0, 'مبتدئ'], [100, 'متسلل'], [500, 'مطارَد'], [1500, 'هارب ماهر'], [4000, 'سيّد الظلال'], [10000, 'أسطورة النور']];
+
+function openHub(from) {
+  hubOpen = true; hubFrom = from;
+  el.menu.classList.add('hidden'); el.over.classList.add('hidden');
+  dailyEnsure(); hubRender();
+  hubUI.panel.classList.remove('hidden');
+  hubUI.panel.scrollTop = 0;
+}
+function closeHub() {
+  hubOpen = false;
+  hubUI.panel.classList.add('hidden');
+  (hubFrom === 'over' ? el.over : el.menu).classList.remove('hidden');
+  refreshCoinTexts(); updateHubBadge(); hubFlush();
+}
+function hubRender() {
+  hubUI.coins.textContent = '🪙 ' + fmtN(coins);
+  for (const k in hubUI.tabs) { const on = k === hubTab; hubUI.tabs[k].classList.toggle('on', on); hubUI.tabs[k].setAttribute('aria-selected', on); }
+  const b = hubUI.body; b.textContent = '';
+  if (hubTab === 'day') renderDay(b); else if (hubTab === 'ach') renderAch(b); else renderMe(b);
+}
+function renderDay(b) {
+  const cl = loginClaimable(), cnt = cl ? nextStreakCount() : streak.count, ci = (Math.max(cnt, 1) - 1) % 7;
+  const card = hel('div', 'hcard');
+  const hd = hel('div', 'hrow'); hd.append(hel('b', '', '🎁 مكافأة الدخول اليومية'), hel('small', '', 'السلسلة: ' + streak.count + ' يوم'));
+  const days = hel('div', 'days');
+  DAILY_REWARDS.forEach((r, i) => {
+    const got = cl ? (i < ci && cnt > 1) : i <= ci;
+    const d = hel('div', 'day' + (i === ci ? ' cur' : '') + (got ? ' got' : ''));
+    d.append(hel('small', '', 'يوم ' + (i + 1)), hel('b', '', fmtN(r)));
+    days.appendChild(d);
+  });
+  const btn = hel('button', 'main sm', cl ? 'استلم +' + fmtN(DAILY_REWARDS[ci]) + ' 🪙' : 'تم الاستلام — عُد غدًا');
+  btn.disabled = !cl; btn.addEventListener('click', claimLogin);
+  card.append(hd, days, btn, hel('small', '', 'ادخل يوميًا دون انقطاع لتزداد المكافأة حتى اليوم السابع.'));
+  b.appendChild(card);
+
+  b.appendChild(hel('h3', 'hsec', 'مهام اليوم'));
+  for (const m of daily.missions) {
+    const d = MISSION_POOL.find(x => x.id === m.id);
+    const c = hel('div', 'hcard' + (m.done ? ' done' : ''));
+    const r = hel('div', 'hrow');
+    r.append(hel('b', '', (m.done ? '✅ ' : '') + d.txt(m.target)), hel('span', 'rw', '+' + fmtN(d.rw(m.target)) + ' 🪙'));
+    c.append(r, hbar(m.prog, m.target), hel('small', '', frac(Math.floor(m.prog), m.target)));
+    b.appendChild(c);
+  }
+  b.appendChild(hel('small', 'hnote', 'تتجدد المهام كل يوم عند منتصف الليل، وتصلك مكافأتها فور الإنجاز.'));
+}
+function renderAch(b) {
+  const n = ACHS.filter(a => ach[a.id]).length;
+  b.appendChild(hel('small', 'hnote', 'أنجزت ' + n + ' من ' + ACHS.length + ' — مكافأة كل إنجاز تُضاف تلقائيًا.'));
+  for (const a of ACHS) {
+    const [c, t] = a.p(), done = !!ach[a.id];
+    const card = hel('div', 'hcard' + (done ? ' done' : ''));
+    const r = hel('div', 'hrow');
+    r.append(hel('b', '', (done ? '✅ ' : a.ico + ' ') + a.name), hel('span', 'rw', '+' + fmtN(a.rw) + ' 🪙'));
+    card.append(r, hel('small', '', a.desc), hbar(c, t), hel('small', '', frac(fmtN(Math.min(Math.floor(c), t)), fmtN(t))));
+    b.appendChild(card);
+  }
+}
+function renderMe(b) {
+  const g = life.gems, cur = TITLES.filter(t => g >= t[0]).pop(), nxt = TITLES.find(t => g < t[0]);
+  const top = hel('div', 'hcard');
+  top.append(hel('small', '', 'لقبك'), hel('b', 'htitle', cur[1]));
+  if (nxt) top.append(hbar(g, nxt[0]), hel('small', '', frac(fmtN(g), fmtN(nxt[0])) + ' جوهرة للقب «' + nxt[1] + '»'));
+  b.appendChild(top);
+  const rows = [
+    ['الجولات', fmtN(life.runs)], ['إجمالي الجواهر', fmtN(life.gems)],
+    ['وقت اللعب', fmtDur(life.time)], ['أعلى كومبو', fmtN(life.bestCombo)],
+    ['أعلى مستوى', fmtN(life.bestLevel)], ['أفضل نتيجة', fmtN(best)],
+    ['أفضل نتيجة في المتاهة', fmtN(mazeBest)], ['جولات المتاهة', fmtN(life.mazeRuns)],
+    ['مرات الاندفاع', fmtN(life.dashes)], ['نبضات النور', fmtN(life.pulses)],
+    ['إنقاذ بالدرع', fmtN(life.saves)], ['تجميد الظل', fmtN(life.ice)],
+    ['ساعات بطيئة', fmtN(life.slow)], ['مهام منجزة', fmtN(life.missionsDone)],
+    ['عملات مكتسبة', fmtN(life.coinsEarned)], ['الإنجازات', frac(ACHS.filter(a => ach[a.id]).length, ACHS.length)]
+  ];
+  const grid = hel('div', 'hgrid');
+  for (const [k, v] of rows) { const c = hel('div', 'hs'); c.append(hel('b', '', v), hel('small', '', k)); grid.appendChild(c); }
+  b.appendChild(grid);
+  b.appendChild(hel('small', 'hnote', 'الإصدار ' + ES_BUILD));
+}
+
+$('hubBtn').addEventListener('click', () => { audioOn(); openHub('menu'); });
+$('hubBtn2').addEventListener('click', () => { audioOn(); openHub('over'); });
+$('hubClose').addEventListener('click', closeHub);
+for (const k in hubUI.tabs) hubUI.tabs[k].addEventListener('click', () => { hubTab = k; hubRender(); });
+// أثناء فتح اللوحة: Esc يغلقها، ولا تصل المفاتيح إلى اللعبة (لا يبدأ Enter جولة)
+addEventListener('keydown', e => {
+  if (!hubOpen) {
+    const a = document.activeElement;
+    if ((e.code === 'Enter' || e.code === 'Space') && a && (a.id === 'hubBtn' || a.id === 'hubBtn2')) e.stopPropagation();
+    return;
+  }
+  if (e.code === 'Escape') closeHub();
+  e.stopPropagation();
+}, true);
+
 /* ---------- منطق اللعبة ---------- */
 function shadowMaxSpeed() {
-  const f = Math.min(SHADOW.capFactor, SHADOW.baseFactor * (1 + SHADOW.perGem * gemsCount));
+  const f = Math.min(SHADOW.capFactor, SHADOW.baseFactor * (1 + SHADOW.perGem * gemsEff()));
   return PLAYER.maxSpeed * f;
 }
 function shadowMaxForce() {
-  return SHADOW.baseForce * Math.min(2, 1 + SHADOW.forcePerGem * gemsCount);
+  return SHADOW.baseForce * Math.min(2, 1 + SHADOW.forcePerGem * gemsEff());
 }
 function freePoint(minFromPlayer, minFromShadow) {
   let x = W / 2, y = H / 2;
@@ -803,18 +1491,20 @@ function freePoint(minFromPlayer, minFromShadow) {
   return { x, y };
 }
 function spawnGem() {
+  if (mz.on) { mazeSpawnGem(); return; }
   const p = freePoint(Math.min(200, W * 0.3), 120);
   const hues = [175, 290, 45, 330, 140, 210];
   const ttl = level >= GEM_TTL_LEVEL ? Math.max(5, 12 - level) : 0;   // من المستوى ٣ تختفي الجوهرة إن تأخرت
   gem = { x: p.x, y: p.y, h: hues[Math.floor(Math.random() * hues.length)], born: time, phase: rand(0, TAU), ttl, left: ttl };
 }
 function spawnPower() {
+  if (mz.on) { mazeSpawnPower(); return; }
   const p = freePoint(Math.min(180, W * 0.25), 140);
-  power = { x: p.x, y: p.y, life: POWER_LIFE, born: time, kind: (!shield && Math.random() < 0.4) ? 'shield' : 'ice' };
+  power = { x: p.x, y: p.y, life: POWER_LIFE, born: time, kind: pickPowerKind() };
 }
 function nextPowerDelay() {
   // كلما زادت الجواهر أصبحت قوة الطوارئ أندر (حتى الضعف) لرفع الصعوبة
-  return rand(10, 15) * Math.min(2, 1 + 0.03 * gemsCount);
+  return rand(10, 15) * Math.min(2, 1 + 0.03 * gemsEff());
 }
 
 /* ---------- المستويات والكومبو والعملات ---------- */
@@ -829,18 +1519,21 @@ function themeMix() {
 }
 function applySkin() {
   skin = SKINS.find(s => s.id === skinId) || SKINS[0];
-  pR = PLAYER.r * (skin.radius || 1);
+  charK = mz.on ? MAZE.charScale : 1;
+  sR = SHADOW.r * charK;
+  pR = PLAYER.r * (skin.radius || 1) * charK;
 }
 function refreshCoinTexts() {
-  el.menuCoins.textContent = 'رصيدك 🪙 ' + coins;
-  el.shopCoins.textContent = '🪙 ' + coins;
+  el.menuCoins.textContent = 'رصيدك 🪙 ' + fmtN(coins);
+  el.shopCoins.textContent = '🪙 ' + fmtN(coins);
 }
 function addCoins(n) {
-  coins += n; runCoins += n;
+  coins += n; runCoins += n; life.coinsEarned += n; hubDirty = true;
   saveCoins();
 }
 function floatText(text, x, y, color) {
-  floats.push({ text, x: clamp(x, 50, W - 50), y: clamp(y, 130, H - 20), life: 1, max: 1, color });
+  floats.push(mz.on ? { text, x, y, life: 1, max: 1, color }
+                    : { text, x: clamp(x, 50, W - 50), y: clamp(y, 130, H - 20), life: 1, max: 1, color });
 }
 function showBanner(title, sub) {
   el.bannerTitle.textContent = title;
@@ -861,24 +1554,27 @@ function collectGem() {
   comboT = comboTime(); comboWarned = false;
   if (combo === 6) comboBeat = 0.3;
   stats.maxCombo = Math.max(stats.maxCombo, combo);
+  hubGem();
   const mult = comboMult();
-  const gain = Math.max(1, Math.round(mult * (skin.coinMul || 1)));
+  const rawGain = mult * (skin.coinMul || 1) * coinBoost();
+  const gain = !upg.coin ? Math.max(1, Math.round(mult * (skin.coinMul || 1)))                       // بدون ترقية: السلوك القديم تمامًا
+    : Math.max(1, Math.floor(rawGain) + (Math.random() < rawGain - Math.floor(rawGain) ? 1 : 0));    // معها: تقريب عشوائي عادل
   addCoins(gain);
   sfx.gem(combo);
   burst(g.x, g.y, 30, `hsl(${g.h},100%,70%)`, 300, 4);
   burst(g.x, g.y, 10, '#ffffff', 200, 2.5);
   floatText(mult > 1 ? `+${gain} ×${mult}` : `+${gain}`, g.x, g.y - 24, '#ffd86b');
   if (!reduceMotion) shake = Math.max(shake, 5);
-  const nl = levelOf(gemsCount);
+  const nl = levelOf(gemsEff());
   if (nl > level) levelUp(nl);
   spawnGem();
 }
 
 function levelUp(nl) {
-  level = nl;
+  level = nl; noteLevel(nl); if (!mz.on) hubLevel(nl);
   const th = THEMES[(level - 1) % THEMES.length];
   themeFrom = themeMix(); themeTo = th; themeT = 0;
-  const bonus = 5 * level;
+  const bonus = mz.on ? MAZE.levelBonus : 5 * level;
   addCoins(bonus);
   freezeShadow(1.5);                       // فسحة قصيرة لالتقاط الأنفاس
   sfx.level();
@@ -886,15 +1582,16 @@ function levelUp(nl) {
   floatText(`مكافأة +${bonus}`, player.x, player.y - 44, '#ffe9a8');
   const hint = level === GEM_TTL_LEVEL ? 'من الآن تختفي الجوهرة إن تأخرت عليها'
              : level === LUNGE_LEVEL ? 'احذر! الظل صار ينقضّ بعد إنذار أحمر'
+             : level === MAZE.unlockLevel && !mz.on ? 'فُتح طور «أرض المتاهة» من القائمة 🧩'
              : th.name;
   showBanner('المستوى ' + level, hint);
 }
 
 function breakShield() {
-  shield = false; invuln = shieldInv(); stats.saves++;
+  shield = false; invuln = shieldInv(); stats.saves++; hubCount('saves', 'saves');
   const dx = shadow.x - player.x, dy = shadow.y - player.y, d = Math.hypot(dx, dy) || 1;
-  const gap = pR + SHADOW.r + 14;
-  shadow.x = player.x + dx / d * gap; shadow.y = player.y + dy / d * gap;
+  const gap = pR + sR + 14;
+  if (!mz.on) { shadow.x = player.x + dx / d * gap; shadow.y = player.y + dy / d * gap; }
   shadow.vx = dx / d * 560; shadow.vy = dy / d * 560;
   lungeWarn = lungeT = 0; lungeCd = Math.max(lungeCd, 3);
   burst(player.x, player.y, 34, '#ffd86b', 340, 4);
@@ -914,7 +1611,7 @@ function dash() {
   }
   const l = Math.hypot(dx, dy) || 1;
   player.vx = dx / l * DASH.speed; player.vy = dy / l * DASH.speed;
-  dashT = DASH.time; dashCd = dashCdMax(); stats.dashes++;
+  dashT = DASH.time; dashCd = dashCdMax(); stats.dashes++; hubCount('dashes', 'dash');
   sfx.dash();
   burst(player.x, player.y, 14, skin.glow, 220, 4, { life: 0.4 });
 }
@@ -927,7 +1624,7 @@ function endCombo() {
 /* ---------- نبضة النور ---------- */
 function pulse() {
   if (state !== 'play' || pulseCd > 0) return;
-  pulseCd = pulseCdMax(); stats.pulses++;
+  pulseCd = pulseCdMax(); stats.pulses++; hubCount('pulses', 'pulse');
   waves.push({ x: player.x, y: player.y, t: 0, dur: PULSE.dur, max: pulseRadius(), hit: false, rgb: skin.rgb });
   revealT = PULSE.reveal;
   invuln = Math.max(invuln, 0.35);                       // لحظة أمان تضمن نجاح الدفع حتى لو لامسك الظل
@@ -944,7 +1641,7 @@ function processWaves() {
     if (w.hit || shadow.appear < 0.3) continue;
     const p = clamp(w.t / w.dur, 0, 1), r = w.max * (1 - Math.pow(1 - p, 3));
     const dx = shadow.x - w.x, dy = shadow.y - w.y, d = Math.hypot(dx, dy) || 1;
-    if (d - SHADOW.r * 0.7 > r) continue;
+    if (d - sR * 0.7 > r) continue;
     w.hit = true;
     const k = 1 - clamp(d / (w.max * 1.15), 0, 0.8);      // الأقرب يُدفع أقوى
     const nx = dx / d, ny = dy / d;
@@ -984,7 +1681,7 @@ function renderShop() {
     const p = document.createElement('p'); p.textContent = s.perk;
     const tr = document.createElement('span'); tr.className = 'tr'; tr.textContent = 'الأثر: ' + s.trailName;
     const b = document.createElement('button');
-    b.textContent = isOn ? 'مختارة' : isOwned ? 'اختر' : 'شراء 🪙 ' + s.price;
+    b.textContent = isOn ? 'مختارة' : isOwned ? 'اختر' : 'شراء 🪙 ' + fmtN(s.price);
     b.disabled = isOn;
     b.addEventListener('click', () => onSkinClick(s));
     card.append(cv, h, p, tr, b);
@@ -1001,7 +1698,7 @@ function setTab(t) { shopTab = t; shopMsg(''); renderShop(); }
 function renderUpgrades() {
   el.upgGrid.textContent = '';
   for (const u of UPGRADES) {
-    const lv = upg[u.id], maxed = lv >= MAX_UPG, cost = u.costs[lv];
+    const lv = upg[u.id], maxed = lv >= MAX_UPG, cost = upgCost(u, lv);
     const card = document.createElement('div');
     card.className = 'skin upg' + (maxed ? ' maxed' : '');
     card.style.setProperty('--rgb', u.rgb);
@@ -1013,7 +1710,7 @@ function renderUpgrades() {
     const p = document.createElement('p');
     p.textContent = u.label + '\nالآن: ' + u.show(lv) + (maxed ? '' : '\nالتالي: ' + u.show(lv + 1));
     const b = document.createElement('button');
-    b.textContent = maxed ? 'أقصى مستوى' : 'ترقية 🪙 ' + cost;
+    b.textContent = maxed ? 'أقصى مستوى' : 'ترقية 🪙 ' + fmtN(cost);
     b.disabled = maxed;
     if (!maxed && coins < cost) card.classList.add('locked');
     b.addEventListener('click', () => onUpgClick(u));
@@ -1025,14 +1722,14 @@ function onUpgClick(u) {
   audioOn();
   const lv = upg[u.id];
   if (lv >= MAX_UPG) return;
-  const cost = u.costs[lv];
+  const cost = upgCost(u, lv);
   if (coins < cost) {
-    shopMsg(`تحتاج ${cost - coins} عملة إضافية لترقية ${u.name}`, true);
+    shopMsg(`تحتاج ${fmtN(cost - coins)} عملة إضافية لترقية ${u.name}`, true);
     sfx.deny();
     return;
   }
-  coins -= cost; upg[u.id] = lv + 1;
-  saveCoins(); saveUpg();
+  coins -= cost; upg[u.id] = lv + 1; life.upgBought++; hubDirty = true;
+  saveCoins(); saveUpg(); hubCheck();
   shopMsg(`تمت ترقية ${u.name} إلى المستوى ${lv + 1}`);
   sfx.buy();
   renderShop();
@@ -1041,12 +1738,12 @@ function onSkinClick(s) {
   audioOn();
   if (!owned.includes(s.id)) {
     if (coins < s.price) {
-      shopMsg(`تحتاج ${s.price - coins} عملة إضافية لشراء ${s.name}`, true);
+      shopMsg(`تحتاج ${fmtN(s.price - coins)} عملة إضافية لشراء ${s.name}`, true);
       sfx.deny();
       return;
     }
-    coins -= s.price; owned.push(s.id);
-    saveCoins(); saveOwned();
+    coins -= s.price; owned.push(s.id); life.skinsBought++; hubDirty = true;
+    saveCoins(); saveOwned(); hubCheck();
     shopMsg(`اشتريت ${s.name}!`);
   } else {
     shopMsg(`اخترت ${s.name}`);
@@ -1071,10 +1768,11 @@ function closeShop() {
 }
 
 function reset() {
+  mz.on = nextMode === 'maze'; gemsBase = 0;
   gemsCount = 0; freezeT = 0; freezeBlend = 0; shake = 0; danger = 0; newRecord = false;
   level = 1; combo = 0; comboT = 0; runCoins = 0; shield = false; invuln = 0; freezeMax = FREEZE_TIME;
   dashT = 0; dashCd = 0; lungeWarn = 0; lungeT = 0; lungeCd = 8; floats.length = 0;
-  pulseCd = 0; revealT = 0; shadowStun = 0; trailAcc = 0; ghostT = 0; comboBeat = 0; comboWarned = false;
+  pulseCd = 0; revealT = 0; shadowStun = 0; slowT = 0; trailAcc = 0; ghostT = 0; comboBeat = 0; comboWarned = false;
   waves.length = 0; stats = newStats();
   themeFrom = themeTo = THEMES[0]; themeT = 1;
   applySkin();
@@ -1084,6 +1782,7 @@ function reset() {
   shadow.x = clamp(W / 2 + Math.cos(a) * d, 40, W - 40);
   shadow.y = clamp(H / 2 + Math.sin(a) * d, 40, H - 40);
   shadow.vx = shadow.vy = 0; shadow.appear = 0;
+  if (mz.on) mazeSetup();
   powerInterval = powerTimer = nextPowerDelay();
   spawnGem();
 }
@@ -1115,12 +1814,15 @@ function die() {
   burst(player.x, player.y, 46, skin.glow, 360, 4);
   burst(player.x, player.y, 40, '#2a0a55', 260, 9, { add: false, life: 1.2 });
   sfx.death();
-  if (gemsCount > best) {
+  if (mz.on) {
+    if (gemsCount > mazeBest) { mazeBest = gemsCount; newRecord = true; store('sh_mazebest', mazeBest); }
+  } else if (gemsCount > best) {
     best = gemsCount; newRecord = true;
     try { localStorage.setItem('highScore', String(best)); } catch (e) {}
   }
   el.finalScore.textContent = gemsCount;
-  el.finalBest.textContent = best;
+  el.finalBest.textContent = mz.on ? mazeBest : best;
+  updateMazeUI();
   el.recordTag.classList.toggle('hidden', !newRecord);
   el.finalLevel.textContent = level;
   el.runCoins.textContent = runCoins > 0 ? `+${runCoins} 🪙 في هذه الجولة` : '';
@@ -1138,6 +1840,7 @@ function die() {
   el.stSave.textContent = stats.saves;
   el.stPulse.textContent = stats.pulses;
   el.stIce.textContent = stats.ice;
+  hubRunEnd();
   combo = 0; comboT = 0;
   el.dash.classList.add('off');
   el.pulse.classList.add('off');
@@ -1182,6 +1885,8 @@ function update(dt) {
   }
   if (dashCd > 0) dashCd -= dt;
   if (pulseCd > 0) pulseCd -= dt;
+  if (slowT > 0) slowT -= dt;
+  hubTick(dt);
   if (revealT > 0) revealT -= dt;
 
   /* --- اللاعب: تسارع + احتكاك (مع الاندفاع) --- */
@@ -1200,16 +1905,18 @@ function update(dt) {
   let sp = Math.hypot(player.vx, player.vy);
   const cap = dashT > 0 ? DASH.speed : (sp > PLAYER.maxSpeed ? Math.max(PLAYER.maxSpeed, sp * Math.exp(-7 * dt)) : PLAYER.maxSpeed);
   if (sp > cap) { player.vx *= cap / sp; player.vy *= cap / sp; sp = cap; }
-  player.x += player.vx * dt; player.y += player.vy * dt;
+  if (mz.on) mazeStep(player, pR, 0.12, dt);                       // المتاهة: حركة بخطوات مع اصطدام بالجدران
+  else { player.x += player.vx * dt; player.y += player.vy * dt; }
   if (sp > 25) player.face = lerpAngle(player.face, Math.atan2(player.vy, player.vx), 1 - Math.exp(-12 * dt));
 
   /* تصادم مرن مع حدود الشاشة (ارتداد + انزلاق) */
-  const r = pR;
+  const r = mz.on ? -1e9 : pR;                                     // لا حدود شاشة في المتاهة (الجدران تتولّى ذلك)
   if (player.x < r)     { player.x = r;     player.vx =  Math.abs(player.vx) * PLAYER.restitution; }
   if (player.x > W - r) { player.x = W - r; player.vx = -Math.abs(player.vx) * PLAYER.restitution; }
   if (player.y < r)     { player.y = r;     player.vy =  Math.abs(player.vy) * PLAYER.restitution; }
   if (player.y > H - r) { player.y = H - r; player.vy = -Math.abs(player.vy) * PLAYER.restitution; }
 
+  if (mz.on) mazeRefresh();
   /* أثر اللاعب (يختلف لكل شخصية) */
   emitTrail(dt, sp);
   processWaves();
@@ -1243,10 +1950,12 @@ function update(dt) {
       }
     }
     let maxS = shadowMaxSpeed(), maxF = shadowMaxForce();
+    if (slowT > 0) maxS *= SLOW.factor;                           // الساعة البطيئة: نصف السرعة
     if (lungeWarn > 0) maxS *= 0.35;                              // يتهيّأ للانقضاض
     else if (lungeT > 0) { maxS *= 1.45; maxF *= 2.4; }           // النقضة
     // نتوقع موضع اللاعب قليلًا للأمام فيبدو الظل أذكى
-    const tx = player.x + player.vx * 0.12, ty = player.y + player.vy * 0.12;
+    let tx = player.x + player.vx * 0.12, ty = player.y + player.vy * 0.12;
+    if (mz.on) { const t = mazeShadowTarget(); tx = t.x; ty = t.y; maxS *= MAZE.shadowSpeed; }   // المتاهة: يتبع المسار بـ 40% من السرعة
     let dx = tx - shadow.x, dy = ty - shadow.y;
     const dl = Math.hypot(dx, dy) || 1;
     dx = dx / dl * maxS; dy = dy / dl * maxS;               // السرعة المطلوبة
@@ -1257,8 +1966,9 @@ function update(dt) {
     const ss = Math.hypot(shadow.vx, shadow.vy);
     if (ss > maxS) { shadow.vx *= maxS / ss; shadow.vy *= maxS / ss; }
   }
-  shadow.x += shadow.vx * dt; shadow.y += shadow.vy * dt;
-  const sr = SHADOW.r;
+  if (mz.on) mazeStep(shadow, sR, 0.3, dt);
+  else { shadow.x += shadow.vx * dt; shadow.y += shadow.vy * dt; }
+  const sr = mz.on ? -1e9 : sR;
   if (shadow.x < sr)     { shadow.x = sr;     shadow.vx = Math.abs(shadow.vx) * 0.3; }
   if (shadow.x > W - sr) { shadow.x = W - sr; shadow.vx = -Math.abs(shadow.vx) * 0.3; }
   if (shadow.y < sr)     { shadow.y = sr;     shadow.vy = Math.abs(shadow.vy) * 0.3; }
@@ -1269,7 +1979,7 @@ function update(dt) {
 
   /* --- القرب والخطر --- */
   const dist = Math.hypot(player.x - shadow.x, player.y - shadow.y);
-  danger = freezeT > 0 ? 0 : clamp(1 - (dist - 60) / 200, 0, 1);
+  danger = freezeT > 0 ? 0 : clamp(1 - ((mz.on ? mazeDangerDist(dist) : dist) - 60) / 200, 0, 1);
   if (danger > 0.35 && !reduceMotion) shake = Math.max(shake, danger * 3.5);
   if (danger > 0.2) {
     heartbeat -= dt;
@@ -1278,7 +1988,7 @@ function update(dt) {
 
   /* --- الاصطياد --- */
   if (invuln > 0) invuln -= dt;
-  if (freezeT <= 0 && invuln <= 0 && shadow.appear >= 1 && dist < pR + SHADOW.r * 0.62) {
+  if (freezeT <= 0 && invuln <= 0 && shadow.appear >= 1 && dist < pR + sR * 0.62) {
     if (shield) breakShield();
     else { die(); return; }
   }
@@ -1286,11 +1996,12 @@ function update(dt) {
   /* --- الجوهرة --- */
   if (gem) {
     const gd = Math.hypot(player.x - gem.x, player.y - gem.y);
-    if (skin.magnet && gd < 120 && gd > 1) {                       // مغناطيس الزمرّد
-      const pull = (1 - gd / 120) * 260 * dt;
+    const mg = (skin.magnet || 0) + magnetBonus(), mr = 120 + magnetBonus();   // مغناطيس الشخصية + ترقية المغناطيس
+    if (mg && gd < mr && gd > 1) {
+      const pull = (1 - gd / mr) * 260 * dt;
       gem.x += (player.x - gem.x) / gd * pull; gem.y += (player.y - gem.y) / gd * pull;
     }
-    if (gd < pR + 16 + (skin.magnet || 0)) collectGem();
+    if (gd < pR + 16 * ik() + mg) collectGem();
     else if (gem.ttl) {
       if (revealT <= 0) gem.left -= dt;      // النبضة توقف مؤقّت اختفاء الجوهرة
       if (gem.left <= 0) { burst(gem.x, gem.y, 14, '#8d93b5', 120, 3); endCombo(); spawnGem(); }
@@ -1305,13 +2016,18 @@ function update(dt) {
   if (power) {
     power.life -= dt;
     if (power.life <= 0) { power = null; powerInterval = powerTimer = nextPowerDelay(); }
-    else if (Math.hypot(player.x - power.x, player.y - power.y) < pR + 18) {
+    else if (Math.hypot(player.x - power.x, player.y - power.y) < pR + 18 * ik()) {
       if (power.kind === 'shield') {
         shield = true; sfx.shield();
         burst(power.x, power.y, 36, '#ffe9a8', 300, 4);
         floatText('الدرع جاهز', power.x, power.y - 30, '#ffe9a8');
+      } else if (power.kind === 'slow') {
+        slowT = SLOW.time; stats.slow++; hubCount('slow', 'slow');
+        sfx.slow();
+        burst(power.x, power.y, 36, '#ffcf9a', 300, 4);
+        floatText('الظل أبطأ ⏳', power.x, power.y - 30, '#ffd9ad');
       } else {
-        freezeShadow(FREEZE_TIME + (skin.freezeBonus || 0)); stats.ice++;
+        freezeShadow(FREEZE_TIME + (skin.freezeBonus || 0) + freezeBonusUpg()); stats.ice++; hubCount('ice', 'ice');
         sfx.power();
         burst(power.x, power.y, 36, '#bfe6ff', 300, 4);
       }
@@ -1320,6 +2036,7 @@ function update(dt) {
     }
   }
 
+  if (mz.on) mazeCamera(dt);
   updateParticles(dt);
 }
 
@@ -1337,6 +2054,7 @@ function drawBackground() {
     ctx.fillRect(-40, -40, W + 80, H + 80);
   }
 
+  if (mz.on) return;   // في المتاهة: الجدران هي الخلفية
   // شبكة بطبقتين لإعطاء عمق (Parallax)
   const layers = [{ s: 56, a: 0.055, f: 0.03, v: 5 }, { s: 168, a: 0.09, f: 0.09, v: 11 }];
   ctx.lineWidth = 1;
@@ -1367,7 +2085,7 @@ function drawPlayerLight() {
 function gemVis(g) {
   if (state !== 'play') return 1;
   const d = Math.hypot(player.x - g.x, player.y - g.y);
-  const base = clamp(1 - (d - 340) / 280, 0.42, 1);
+  const base = clamp(1 - (d - (mz.on ? 560 : 340)) / 280, 0.42, 1);
   return lerp(base, 1, clamp(revealT / 0.5, 0, 1));
 }
 
@@ -1379,7 +2097,7 @@ function drawReveal() {
     const dx = x - player.x, dy = y - player.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-    if (d > 90) {
+    if (d > 90 && !mz.on) {
       ctx.strokeStyle = col(0.4 * f); ctx.lineWidth = 2;
       ctx.setLineDash([3, 11]); ctx.lineDashOffset = -time * 40;
       ctx.beginPath(); ctx.moveTo(player.x + ux * (pR + 40), player.y + uy * (pR + 40)); ctx.lineTo(x - ux * 36, y - uy * 36); ctx.stroke();
@@ -1403,8 +2121,9 @@ function drawReveal() {
     ctx.restore();
   };
   if (gem) mark(gem.x, gem.y, a => `hsla(${gem.h},100%,75%,${a})`);
+  if (mz.on) drawMazePath(f);
   if (power) {
-    const c = power.kind === 'shield' ? '255,226,140' : '190,230,255';
+    const c = power.kind === 'shield' ? '255,226,140' : power.kind === 'slow' ? '255,190,120' : '190,230,255';
     mark(power.x, power.y, a => `rgba(${c},${a})`);
   }
 }
@@ -1493,10 +2212,33 @@ function drawShieldItem(p, blink, pulse) {
   ctx.restore();
 }
 
+// أيقونة الساعة البطيئة: ساعة كهرمانية بعقربين
+function drawSlowItem(p, blink, pulse) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.globalAlpha = blink;
+  const gl = ctx.createRadialGradient(0, 0, 0, 0, 0, 56 * pulse);
+  gl.addColorStop(0, 'rgba(255,190,110,.5)'); gl.addColorStop(1, 'rgba(255,190,110,0)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, 56 * pulse, 0, TAU); ctx.fill();
+  ctx.shadowBlur = 18; ctx.shadowColor = '#ffb86b';
+  ctx.strokeStyle = '#ffe2b8'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, 0, 19 * pulse, 0, TAU); ctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * TAU, r1 = 19 * pulse, r2 = r1 - (i % 3 ? 3 : 6);
+    ctx.beginPath(); ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); ctx.stroke();
+  }
+  const m = time * 1.4 - Math.PI / 2, h = m / 12;
+  ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(m) * 12, Math.sin(m) * 12); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(h) * 7.5, Math.sin(h) * 7.5); ctx.stroke();
+  ctx.restore();
+}
+
 function drawPower(p) {
   const blink = p.life < 2.5 ? (Math.sin(time * 14) > 0 ? 1 : 0.25) : 1;
   const pulse = 1 + 0.1 * Math.sin(time * 5);
   if (p.kind === 'shield') { drawShieldItem(p, blink, pulse); return; }
+  if (p.kind === 'slow') { drawSlowItem(p, blink, pulse); return; }
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.globalAlpha = blink;
@@ -1531,7 +2273,7 @@ function blobPath(x, y, r, t, wob) {
 function drawShadow() {
   const s = shadow, f = freezeBlend, ap = s.appear;
   if (ap <= 0.01) return;
-  const r = SHADOW.r * (0.55 + 0.45 * ap);
+  const r = sR * (0.55 + 0.45 * ap);
   const ex = player.x - s.x, ey = player.y - s.y, el_ = Math.hypot(ex, ey) || 1;
   const nx = ex / el_, ny = ey / el_;
   ctx.save();
@@ -1587,6 +2329,18 @@ function drawShadow() {
     ctx.strokeStyle = '#ff4d7d'; ctx.lineWidth = 3;
     ctx.shadowBlur = 16; ctx.shadowColor = '#ff4d7d';
     ctx.beginPath(); ctx.arc(s.x, s.y, r * (1.4 + 0.25 * Math.sin(time * 30)), 0, TAU); ctx.stroke();
+  }
+  if (slowT > 0) {   // ساعة تدور حول الظل أثناء الإبطاء
+    const R = r * 2.1;
+    ctx.globalAlpha = ap * clamp(slowT / 0.5, 0, 1) * 0.9;
+    ctx.strokeStyle = 'rgba(255,200,130,.9)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(s.x, s.y, R, 0, TAU); ctx.stroke();
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * TAU - Math.PI / 2, r2 = R - (i % 3 ? 4 : 8);
+      ctx.beginPath(); ctx.moveTo(s.x + Math.cos(a) * R, s.y + Math.sin(a) * R); ctx.lineTo(s.x + Math.cos(a) * r2, s.y + Math.sin(a) * r2); ctx.stroke();
+    }
+    const ha = time * 0.9 - Math.PI / 2;
+    ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + Math.cos(ha) * R * 0.8, s.y + Math.sin(ha) * R * 0.8); ctx.stroke();
   }
   if (shadowStun > 0) {   // حلقة الإرباك بعد النبضة
     ctx.globalAlpha = ap * clamp(shadowStun / 0.3, 0, 1);
@@ -1703,16 +2457,18 @@ function render() {
   if (shake > 0.05 && !reduceMotion) ctx.translate(rand(-shake, shake), rand(-shake, shake));   // اهتزاز الشاشة
 
   drawBackground();
+  if (mz.on) { ctx.save(); ctx.scale(cam.zoom, cam.zoom); ctx.translate(-cam.x, -cam.y); drawMaze(); }   // عالم المتاهة (كاميرا)
   drawPlayerLight();
   drawParticles(true);
   if (state === 'play') drawReveal();
-  if (gem && state !== 'menu') drawGem(gem);
-  if (power) drawPower(power);
+  if (gem && state !== 'menu') gk(gem, drawGem);
+  if (power) gk(power, drawPower);
   drawShadow();
   drawWaves();
   drawParticles(false);
   drawPlayer();
   drawFloats();
+  if (mz.on) ctx.restore();
   ctx.restore();
 
   // تظليل الحواف (Vignette) + وميض الخطر
@@ -1723,16 +2479,19 @@ function render() {
     ctx.globalAlpha = 1;
   }
   drawJoystick();
+  drawMiniMap();
 }
 
 /* ---------- تحديث الواجهة ---------- */
 let lastGems = -1, lastBest = -1, lastLabel = '', lastCoins = -1, lastLv = 0;
 function updateHud() {
   if (gemsCount !== lastGems) { el.gems.textContent = gemsCount; lastGems = gemsCount; }
-  if (best !== lastBest) { el.best.textContent = best; lastBest = best; }
+  const cb = mz.on ? mazeBest : best;
+  if (cb !== lastBest) { el.best.textContent = cb; lastBest = cb; }
   let label, frac, cls = '';
   if (freezeT > 0)      { label = 'الظل متجمّد'; frac = freezeT / freezeMax; cls = 'active'; }
-  else if (power)       { label = power.kind === 'shield' ? 'درع الحماية ظهر! التقطه' : 'أيقونة الجليد ظهرت! التقطها'; frac = power.life / POWER_LIFE; cls = 'ready'; }
+  else if (power)       { label = power.kind === 'shield' ? 'درع الحماية ظهر! التقطه' : power.kind === 'slow' ? 'الساعة البطيئة ظهرت! التقطها' : 'أيقونة الجليد ظهرت! التقطها'; frac = power.life / (power.max || POWER_LIFE); cls = 'ready'; }
+  else if (slowT > 0)   { label = 'الظل أبطأ ⏳'; frac = slowT / SLOW.time; cls = 'active'; }
   else                  { label = 'القوة القادمة لم تظهر بعد'; frac = 1 - powerTimer / powerInterval; }
   if (label !== lastLabel) {
     el.powerLabel.textContent = label; lastLabel = label;
@@ -1740,9 +2499,9 @@ function updateHud() {
   }
   el.barFill.style.width = (clamp(frac, 0, 1) * 100).toFixed(1) + '%';
 
-  if (coins !== lastCoins) { el.coinVal.textContent = coins; lastCoins = coins; }
+  if (coins !== lastCoins) { el.coinVal.textContent = fmtN(coins); lastCoins = coins; }
   if (level !== lastLv) { el.levelTxt.textContent = 'المستوى ' + level; lastLv = level; }
-  el.levelFill.style.width = ((gemsCount % LEVEL_STEP) / LEVEL_STEP * 100).toFixed(1) + '%';
+  el.levelFill.style.width = ((gemsEff() % LEVEL_STEP) / LEVEL_STEP * 100).toFixed(1) + '%';
   const showCombo = combo >= 2 && comboT > 0;
   el.comboChip.classList.toggle('hidden', !showCombo);
   if (showCombo) {
@@ -1770,10 +2529,8 @@ function frame(now) {
 /* ---------- التثبيت كتطبيق (PWA) ---------- */
 let deferredInstall = null, infoOpen = false;
 const ua = navigator.userAgent || '';
-const APK_URL = 'escape-shadow.apk';
-const isAndroid = /android/i.test(ua);
 const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const isStandalone = () => /EscapeShadowApp/.test(ua) || navigator.standalone === true ||
+const isStandalone = () => navigator.standalone === true ||
   (window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches));
 const refreshInstallBtn = () => { el.install.hidden = isStandalone(); };
 
@@ -1784,20 +2541,8 @@ addEventListener('appinstalled', () => {
   deferredInstall = null; el.install.hidden = true; closeInstallInfo();
 });
 
-// أندرويد: ينزّل ملف الـ APK مباشرة (إن كان منشورًا)، وإلا يعود للتثبيت من المتصفح
-async function downloadApk() {
-  let ok = false;
-  try { ok = (await fetch(APK_URL, { method: 'HEAD', cache: 'no-store' })).ok; } catch (e) {}
-  if (!ok) return false;
-  const a = document.createElement('a');
-  a.href = APK_URL; a.download = 'escape-shadow.apk'; a.rel = 'noopener';
-  document.body.appendChild(a); a.click(); a.remove();
-  showInstallInfo('apk');
-  return true;
-}
 async function onInstall() {
   audioOn();
-  if (isAndroid && await downloadApk()) return;
   if (deferredInstall) {
     const ev = deferredInstall; deferredInstall = null;
     try { ev.prompt(); await ev.userChoice; } catch (e) {}
@@ -1805,20 +2550,15 @@ async function onInstall() {
   }
   showInstallInfo();                                     // iOS وغيره: إرشادات يدوية
 }
-function showInstallInfo(mode) {
-  const apk = mode === 'apk';
-  const steps = apk
-    ? ['انتظر اكتمال تنزيل الملف escape-shadow.apk', 'افتحه من إشعار التنزيل أو من تطبيق «الملفات»', 'اسمح بالتثبيت من هذا المصدر إذا طُلب منك', 'اضغط «تثبيت» ثم افتح اللعبة من شاشتك الرئيسية']
-    : isIOS
+function showInstallInfo() {
+  const steps = isIOS
     ? ['اضغط زر المشاركة في شريط Safari', 'اختر «إضافة إلى الشاشة الرئيسية»', 'اضغط «إضافة» وستجد اللعبة بين تطبيقاتك']
     : ['افتح قائمة المتصفح (⋮ أو ⋯)', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»', 'أكّد وستجد اللعبة بين تطبيقاتك'];
   el.installSteps.textContent = '';
   for (const t of steps) { const li = document.createElement('li'); li.textContent = t; el.installSteps.appendChild(li); }
   const secure = window.isSecureContext !== false && /^https?:$/.test(location.protocol);
-  el.installNote.classList.toggle('warn', !apk && !secure);
-  el.apkLink.hidden = !apk;
-  el.installNote.textContent = apk ? 'بدأ تنزيل التطبيق. أندرويد لا يثبّت الملفات تلقائيًا، فأكمل الخطوات التالية:'
-    : secure
+  el.installNote.classList.toggle('warn', !secure);
+  el.installNote.textContent = secure
     ? (isIOS ? 'على iPhone وiPad يتم التثبيت من متصفح Safari مباشرة.' : 'متصفحك لم يعرض نافذة التثبيت تلقائيًا، فاتبع الخطوات:')
     : 'التثبيت يحتاج فتح اللعبة عبر رابط آمن (https) وليس كملف محلي.';
   infoOpen = true;
@@ -1834,14 +2574,13 @@ function closeInstallInfo() {
 }
 $('installBtn').addEventListener('click', onInstall);
 $('installClose').addEventListener('click', closeInstallInfo);
-if (isAndroid) el.install.textContent = '⬇ ثبّت كتطبيق (APK)';
 refreshInstallBtn();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
 /* ---------- ربط الأزرار والبدء ---------- */
-$('startBtn').addEventListener('click', startGame);
+$('startBtn').addEventListener('click', () => { nextMode = 'classic'; startGame(); });
 $('retryBtn').addEventListener('click', startGame);
 $('resumeBtn').addEventListener('click', togglePause);
 el.mute.addEventListener('click', () => { toggleMute(); el.mute.blur(); });
@@ -1860,6 +2599,8 @@ applySkin();
 refreshCoinTexts();
 resize();
 reset();
+updateMazeUI();
+hubInit();
 state = 'menu';
 requestAnimationFrame(frame);
 

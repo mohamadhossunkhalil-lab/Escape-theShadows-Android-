@@ -10,7 +10,8 @@ android {
         applicationId 'com.escapeshadow.game'
         minSdk 24
         targetSdk 34
-        versionCode project.hasProperty('vc') ? vc.toString().toInteger() : 1
+        // رقم الإصدار يزداد تلقائيًا مع كل بناء على GitHub (-Pvc=...) كي يقبل أندرويد التحديث فوق النسخة القديمة
+        versionCode (project.findProperty('vc') ?: '1').toInteger()
         versionName '1.0'
     }
 

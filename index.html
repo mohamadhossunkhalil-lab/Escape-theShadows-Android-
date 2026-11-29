@@ -193,6 +193,44 @@
   #installNote{font-size:15px}
   #installNote.warn{color:#ffb7c5}
 
+  /* ===== المهام والإنجازات وملف اللاعب ===== */
+  #hub{justify-content:flex-start;gap:12px;overflow-y:auto;touch-action:pan-y;background:rgba(5,3,13,.95);padding:22px 16px 32px}
+  #hub .top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(560px,100%)}
+  #hub h2{font-size:clamp(24px,6vw,38px)}
+  #hub .tab{padding:8px 16px;font-size:15px}
+  #hubCoins{color:var(--gold);font-size:18px;font-weight:700}
+  #hubBody{width:min(560px,100%);display:flex;flex-direction:column;gap:10px}
+  .hcard{display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:14px;text-align:right;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+  .hcard.done{border-color:rgba(255,216,107,.55);background:rgba(255,216,107,.07)}
+  .hcard b{font-size:16px;line-height:1.5}
+  .hcard small,.hnote{font-size:13px;color:var(--mute)}
+  .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .rw{color:var(--gold);font-weight:700;font-size:14px;white-space:nowrap}
+  .hsec{font-size:18px;text-align:right;margin-top:6px;color:var(--cyan)}
+  .hbar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .hbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),#b66bff)}
+  .hcard.done .hbar i{background:var(--gold)}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .day{padding:7px 2px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,.12)}
+  .day small{display:block;font-size:11px}
+  .day b{font-size:13px}
+  .day.cur{border-color:var(--gold)}
+  .day.got{background:rgba(255,216,107,.14)}
+  .htitle{font-size:26px!important;color:var(--gold);text-shadow:0 0 14px rgba(255,216,107,.45)}
+  .hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .hs{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:12px;text-align:right;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+  .hs b{font-size:20px}
+  .hs small{font-size:12px;color:var(--mute)}
+  button.dot::after{content:'';display:inline-block;width:9px;height:9px;margin-inline-start:8px;border-radius:50%;
+    background:#ff4d7d;box-shadow:0 0 8px #ff4d7d;vertical-align:middle}
+  #toast{position:fixed;top:124px;left:50%;transform:translate(-50%,-12px);z-index:90;max-width:min(92vw,460px);
+    padding:10px 18px;border-radius:14px;background:rgba(20,12,50,.95);border:1px solid rgba(255,216,107,.6);
+    color:var(--text);font-size:15px;font-weight:700;text-align:center;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;box-shadow:0 0 22px rgba(255,216,107,.25)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
   /* ===== طور أرض المتاهة ===== */
   button.main.maze{border-color:rgba(182,107,255,.75);color:#efe0ff;background:rgba(182,107,255,.08);
     box-shadow:0 0 18px rgba(182,107,255,.3),inset 0 0 14px rgba(182,107,255,.12)}
@@ -226,16 +264,6 @@
     h1{animation:none}
     #banner.show{animation-name:bannerFade}
   }
-
-  #updateBanner{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;
-    display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;
-    background:rgba(16,10,36,.92);border:1px solid rgba(125,249,255,.65);color:#fff;
-    box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 18px rgba(125,249,255,.35);
-    font-family:inherit;font-size:14px;backdrop-filter:blur(8px)}
-  #updateBanner[hidden]{display:none}
-  #updateNowBtn{background:rgba(125,249,255,.22);border:1px solid var(--cyan);color:#fff;
-    padding:6px 12px;border-radius:10px;font-weight:700;cursor:pointer}
-  #updateNowBtn:hover{background:rgba(125,249,255,.36)}
 </style>
 </head>
 <body>
@@ -270,12 +298,13 @@
 <div class="panel" id="menu">
   <h1>اهرب من الظل</h1>
   <p class="lead">حرّك الشخصية بالأسهم أو <b>W A S D</b>، أو اسحب بإصبعك على الشاشة.<br>
-  اجمع الجواهر لترتقي بالمستويات قبل أن يلحق بك الظل. التقط <b>الجليد</b> لتجميده و<b>الدرع</b> ليحميك من لمسة واحدة، واضغط <b>مسافة</b> (أو زر ⚡) للاندفاع، و<b>E</b> (أو زر ✦) لنبضة نور تدفع الظل للخلف وتكشف الجواهر البعيدة.</p>
+  اجمع الجواهر لترتقي بالمستويات قبل أن يلحق بك الظل. التقط <b>الجليد</b> لتجميده و<b>الدرع</b> ليحميك من لمسة واحدة و<b>الساعة ⏳</b> لإبطائه، واضغط <b>مسافة</b> (أو زر ⚡) للاندفاع، و<b>E</b> (أو زر ✦) لنبضة نور تدفع الظل للخلف وتكشف الجواهر البعيدة.</p>
   <div class="row">
     <button class="main" id="startBtn">ابدأ</button>
     <button class="main alt" id="shopBtn">المتجر</button>
   </div>
   <button class="main maze sm" id="mazeBtn">🧩 أرض المتاهة</button>
+  <button class="main alt sm" id="hubBtn">🎯 المهام والإنجازات</button>
   <button class="main alt sm" id="installBtn" hidden>⬇ ثبّت كتطبيق</button>
   <div id="menuBest"></div>
   <div id="menuCoins"></div>
@@ -304,6 +333,7 @@
     <button class="main alt" id="shopBtn2">المتجر</button>
   </div>
   <button class="main maze sm" id="modeBtn2" hidden>🧩 أرض المتاهة</button>
+  <button class="main alt sm" id="hubBtn2">🎯 المهام والإنجازات</button>
 </div>
 
 
@@ -324,6 +354,18 @@
   <div id="upgGrid" class="hidden"></div>
   <button class="main" id="shopClose">رجوع</button>
 </div>
+
+<div class="panel hidden" id="hub" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
+  <div class="top"><h2 id="hubTitle">المهام والإنجازات</h2><div id="hubCoins">🪙 0</div></div>
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="hTabDay" role="tab" aria-selected="true">اليوم</button>
+    <button class="tab" id="hTabAch" role="tab" aria-selected="false">الإنجازات</button>
+    <button class="tab" id="hTabMe" role="tab" aria-selected="false">ملفي</button>
+  </div>
+  <div id="hubBody"></div>
+  <button class="main" id="hubClose">رجوع</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <div class="panel hidden" id="installInfo" role="dialog" aria-modal="true" aria-labelledby="installTitle">
   <h2 id="installTitle">ثبّت اللعبة</h2>
@@ -397,22 +439,35 @@ const DASH = { speed: 760, time: 0.17, cd: 2.4 };
 const PULSE = { cd: 11, radius: 280, dur: 0.7, reveal: 3.4, push: 860, stun: 0.9 };
 
 /* ---------- الترقيات (تُحفظ في localStorage) ---------- */
+const PRICE_MULT = 60;                                  // كل الأسعار ×60
+const fmtN = n => Math.round(n).toLocaleString('en-US');   // 2400 → 2,400
 const MAX_UPG = 5;
 const f1 = v => (Math.round(v * 10) / 10).toString();
+// base = سعر المستوى الأول قبل المضاعفة. سعر كل مستوى = base × PRICE_MULT × 2^المستوى (يتضاعف مع كل ترقية)
 const UPGRADES = [
-  { id: 'dash', icon: '⚡', name: 'شحن الاندفاع', rgb: '125,249,255', costs: [40, 80, 130, 200, 300],
+  { id: 'dash', icon: '⚡', name: 'شحن الاندفاع', rgb: '125,249,255', base: 40,
     label: 'يقلّل زمن إعادة الشحن',
     val: l => DASH.cd * (1 - 0.09 * l), show: l => f1(DASH.cd * (1 - 0.09 * l)) + ' ث' },
-  { id: 'combo', icon: '🔥', name: 'مهلة الكومبو', rgb: '255,216,107', costs: [40, 80, 130, 200, 300],
+  { id: 'combo', icon: '🔥', name: 'مهلة الكومبو', rgb: '255,216,107', base: 40,
     label: 'مهلة أطول بين الجواهر',
     val: l => COMBO_TIME + 0.3 * l, show: l => f1(COMBO_TIME + 0.3 * l) + ' ث' },
-  { id: 'shield', icon: '🛡', name: 'حصانة الدرع', rgb: '255,226,140', costs: [45, 90, 140, 210, 310],
+  { id: 'shield', icon: '🛡', name: 'حصانة الدرع', rgb: '255,226,140', base: 45,
     label: 'حماية أطول بعد تحطّم الدرع',
     val: l => 1.4 + 0.4 * l, show: l => f1(1.4 + 0.4 * l) + ' ث' },
-  { id: 'pulse', icon: '✦', name: 'نبضة النور', rgb: '190,215,255', costs: [50, 90, 150, 230, 340],
+  { id: 'pulse', icon: '✦', name: 'نبضة النور', rgb: '190,215,255', base: 50,
     label: 'شحن أسرع ومدى أوسع',
-    val: l => PULSE.cd - 1.2 * l, show: l => f1(PULSE.cd - 1.2 * l) + ' ث، المدى +' + 6 * l + '٪' }
+    val: l => PULSE.cd - 1.2 * l, show: l => f1(PULSE.cd - 1.2 * l) + ' ث، المدى +' + 6 * l + '٪' },
+  { id: 'magnet', icon: '🧲', name: 'مغناطيس الجواهر', rgb: '109,255,176', base: 55,
+    label: 'يلتقط الجواهر من مسافة أبعد',
+    val: l => 10 * l, show: l => l ? '+' + 10 * l + ' بكسل' : 'بدون' },
+  { id: 'freeze', icon: '❄', name: 'جليد ممتد', rgb: '159,214,255', base: 60,
+    label: 'يطيل تجميد الظل عند التقاط الجليد',
+    val: l => 0.4 * l, show: l => f1(FREEZE_TIME + 0.4 * l) + ' ث' },
+  { id: 'coin', icon: '🪙', name: 'حصاد العملات', rgb: '255,196,80', base: 70,
+    label: 'عملات أكثر من كل جوهرة',
+    val: l => 0.1 * l, show: l => '+' + 10 * l + '٪' }
 ];
+const upgCost = (u, lv) => u.base * PRICE_MULT * Math.pow(2, lv);
 
 // ألوان كل مستوى (تتبدّل تدريجيًا عند الارتقاء)
 const THEMES = [
@@ -427,11 +482,11 @@ const THEMES = [
 /* ---------- الشخصيات (المتجر) ---------- */
 const SKINS = [
   { id: 'nur',      name: 'نور',   price: 0,   shape: 'circle',  c: ['#ffffff', '#aef6ff', '#3fd3f0'], glow: '#7df9ff', rgb: '125,249,255', perk: 'الشخصية الأساسية', trail: 'glow', trailName: 'وهج مضيء' },
-  { id: 'jamr',     name: 'جمر',   price: 60,  shape: 'drop',    c: ['#fff3d6', '#ffb26b', '#ff5a36'], glow: '#ff7a45', rgb: '255,122,69',  perk: 'تسارع أعلى عند الحركة', accel: 1.2, trail: 'ember', trailName: 'شرر وجمر متطاير' },
-  { id: 'zumurrud', name: 'زمرّد', price: 120, shape: 'diamond', c: ['#eafff3', '#7dffb4', '#10c26a'], glow: '#4dffa0', rgb: '77,255,160',  perk: 'مغناطيس يجذب الجواهر القريبة', magnet: 34, trail: 'gem', trailName: 'شظايا زمردية' },
-  { id: 'najma',    name: 'نجمة',  price: 200, shape: 'star',    c: ['#ffffff', '#e0b8ff', '#8a3ffc'], glow: '#b66bff', rgb: '182,107,255', perk: 'يطول تجميد الظل ثانية إضافية', freezeBonus: 1, trail: 'star', trailName: 'غبار نجمي' },
-  { id: 'dhahab',   name: 'ذهب',   price: 300, shape: 'square',  c: ['#fff8dc', '#ffd86b', '#d99a14'], glow: '#ffd86b', rgb: '255,216,107', perk: 'عملات أكثر بنسبة ٥٠٪', coinMul: 1.5, trail: 'gold', trailName: 'بريق ذهبي' },
-  { id: 'shabah',   name: 'شبح',   price: 450, shape: 'ghost',   c: ['#ffffff', '#e6ecff', '#9aa6d6'], glow: '#cfd8ff', rgb: '207,216,255', perk: 'حجم أصغر فيصعب اصطياده', radius: 0.78, trail: 'mist', trailName: 'أثر ضبابي' }
+  { id: 'jamr',     name: 'جمر',   price: 60 * PRICE_MULT,  shape: 'drop',    c: ['#fff3d6', '#ffb26b', '#ff5a36'], glow: '#ff7a45', rgb: '255,122,69',  perk: 'تسارع أعلى عند الحركة', accel: 1.2, trail: 'ember', trailName: 'شرر وجمر متطاير' },
+  { id: 'zumurrud', name: 'زمرّد', price: 120 * PRICE_MULT, shape: 'diamond', c: ['#eafff3', '#7dffb4', '#10c26a'], glow: '#4dffa0', rgb: '77,255,160',  perk: 'مغناطيس يجذب الجواهر القريبة', magnet: 34, trail: 'gem', trailName: 'شظايا زمردية' },
+  { id: 'najma',    name: 'نجمة',  price: 200 * PRICE_MULT, shape: 'star',    c: ['#ffffff', '#e0b8ff', '#8a3ffc'], glow: '#b66bff', rgb: '182,107,255', perk: 'يطول تجميد الظل ثانية إضافية', freezeBonus: 1, trail: 'star', trailName: 'غبار نجمي' },
+  { id: 'dhahab',   name: 'ذهب',   price: 300 * PRICE_MULT, shape: 'square',  c: ['#fff8dc', '#ffd86b', '#d99a14'], glow: '#ffd86b', rgb: '255,216,107', perk: 'عملات أكثر بنسبة ٥٠٪', coinMul: 1.5, trail: 'gold', trailName: 'بريق ذهبي' },
+  { id: 'shabah',   name: 'شبح',   price: 450 * PRICE_MULT, shape: 'ghost',   c: ['#ffffff', '#e6ecff', '#9aa6d6'], glow: '#cfd8ff', rgb: '207,216,255', perk: 'حجم أصغر فيصعب اصطياده', radius: 0.78, trail: 'mist', trailName: 'أثر ضبابي' }
 ];
 
 /* ---------- الحالة ---------- */
@@ -453,9 +508,9 @@ let pulseCd = 0, revealT = 0, shadowStun = 0;
 let trailAcc = 0, ghostT = 0, comboBeat = 0, comboWarned = false, bestCombo = 0;
 let shopTab = 'skins';
 const waves = [];
-const newStats = () => ({ maxCombo: 0, dashes: 0, saves: 0, pulses: 0, ice: 0, time: 0 });
+const newStats = () => ({ maxCombo: 0, dashes: 0, saves: 0, pulses: 0, ice: 0, slow: 0, time: 0 });
 let stats = newStats();
-let upg = { dash: 0, combo: 0, shield: 0, pulse: 0 };
+let upg = { dash: 0, combo: 0, shield: 0, pulse: 0, magnet: 0, freeze: 0, coin: 0 };
 let lungeWarn = 0, lungeT = 0, lungeCd = 8;
 let themeFrom = THEMES[0], themeTo = THEMES[0], themeT = 1;
 let shopOpen = false, shopFrom = 'menu', overAt = 0;
@@ -491,6 +546,9 @@ const comboTime   = () => upgVal('combo');
 const shieldInv   = () => upgVal('shield');
 const pulseCdMax  = () => upgVal('pulse');
 const pulseRadius = () => PULSE.radius * (1 + 0.06 * upg.pulse);
+const magnetBonus = () => upgVal('magnet');                // بكسل إضافية لمدى الالتقاط
+const freezeBonusUpg = () => upgVal('freeze');             // ثوانٍ إضافية للتجميد
+const coinBoost = () => 1 + upgVal('coin');                // مضاعف العملات
 
 /* ---------- الصوت (Web Audio) ---------- */
 let ac = null, muted = false;
@@ -557,7 +615,8 @@ const sfx = {
   shield() { tone(440, 0.3, 'sine', 0.14, 880); tone(660, 0.3, 'triangle', 0.1, 1320, 0.08); },
   crack() { tone(800, 0.25, 'square', 0.12, 180); tone(300, 0.4, 'sawtooth', 0.1, 70); },
   buy()   { tone(880, 0.1, 'square', 0.08); tone(1320, 0.2, 'square', 0.08, null, 0.09); },
-  deny()  { tone(200, 0.18, 'square', 0.08, 140); }
+  deny()  { tone(200, 0.18, 'square', 0.08, 140); },
+  slow()  { tone(880, 0.5, 'sine', 0.12, 220); tone(440, 0.6, 'triangle', 0.08, 110, 0.05); noise(0.05, 0.04, 6000, 0.02); noise(0.05, 0.04, 6000, 0.22); noise(0.05, 0.04, 6000, 0.42); }
 };
 
 /* ---------- الجسيمات ---------- */
@@ -745,7 +804,7 @@ addEventListener('keyup', e => { if (MOVE_KEYS[e.code]) keys.delete(MOVE_KEYS[e.
 addEventListener('blur', () => { keys.clear(); joy = null; if (state === 'play') togglePause(); });
 
 canvas.addEventListener('pointerdown', e => {
-  if (state !== 'play' || pinching) return;
+  if (state !== 'play') return;
   joy = { id: e.pointerId, ox: e.clientX, oy: e.clientY, x: e.clientX, y: e.clientY };
   try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
 });
@@ -755,58 +814,6 @@ canvas.addEventListener('pointermove', e => {
 const joyEnd = e => { if (joy && e.pointerId === joy.id) joy = null; };
 canvas.addEventListener('pointerup', joyEnd);
 canvas.addEventListener('pointercancel', joyEnd);
-
-let pinchStartDist = 0, pinchStartMult = 1, pinching = false;
-const touchDist = touches => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
-
-canvas.addEventListener('touchstart', e => {
-  if (!mz.on || state !== 'play') return;
-  if (e.touches.length >= 2) {
-    e.preventDefault();
-    pinching = true;
-    joy = null;
-    pinchStartDist = touchDist(e.touches) || 1;
-    pinchStartMult = mz.zoomMult || 1;
-  }
-}, { passive: false });
-
-canvas.addEventListener('touchmove', e => {
-  if (!mz.on || state !== 'play') return;
-  if (e.touches.length >= 2) {
-    e.preventDefault();
-    if (!pinching) {
-      pinching = true;
-      joy = null;
-      pinchStartDist = touchDist(e.touches) || 1;
-      pinchStartMult = mz.zoomMult || 1;
-      return;
-    }
-    const d = touchDist(e.touches);
-    if (d > 0 && pinchStartDist > 0) {
-      const baseZ = mazeZoom() || 1;
-      const desiredMult = pinchStartMult * (d / pinchStartDist);
-      mz.zoomMult = clamp(desiredMult, 0.38 / baseZ, 1.65 / baseZ);
-    }
-  }
-}, { passive: false });
-
-const pinchEnd = e => {
-  if (pinching && e.touches.length < 2) {
-    pinching = false;
-    joy = null;
-  }
-};
-canvas.addEventListener('touchend', pinchEnd, { passive: false });
-canvas.addEventListener('touchcancel', pinchEnd, { passive: false });
-
-canvas.addEventListener('wheel', e => {
-  if (!mz.on || state !== 'play') return;
-  e.preventDefault();
-  const baseZ = mazeZoom() || 1;
-  const factor = e.deltaY > 0 ? 0.9 : 1.1;
-  mz.zoomMult = clamp((mz.zoomMult || 1) * factor, 0.38 / baseZ, 1.65 / baseZ);
-}, { passive: false });
-
 
 function inputVector() {
   let x = 0, y = 0;
@@ -878,7 +885,7 @@ try {
   maxLevel = parseInt(localStorage.getItem('sh_maxlevel'), 10) || 0;
   mazeBest = parseInt(localStorage.getItem('sh_mazebest'), 10) || 0;
 } catch (e) {}
-const mz = { on: false, H: null, V: null, dist: null, q: null, vis: null, pc: -1, W: 0, Hh: 0, mm: null, mmx: null, zoomMult: 1 };
+const mz = { on: false, H: null, V: null, dist: null, q: null, vis: null, pc: -1, W: 0, Hh: 0, mm: null, mmx: null };
 const cam = { x: 0, y: 0, zoom: 1 };
 
 const gemsEff = () => gemsCount + gemsBase;
@@ -1052,7 +1059,7 @@ function mazeSpawnGem() {
 }
 function mazeSpawnPower() {
   const p = mazePos(mazePick(5, 16, 3)), life = POWER_LIFE * 2.2;
-  power = { x: p.x, y: p.y, life, max: life, born: time, kind: (!shield && Math.random() < 0.4) ? 'shield' : 'ice' };
+  power = { x: p.x, y: p.y, life, max: life, born: time, kind: pickPowerKind() };
 }
 
 /* ---------- بدء جولة المتاهة ---------- */
@@ -1081,7 +1088,7 @@ function mazeSetup() {
 /* ---------- الكاميرا (تتبّع ناعم مع استشراف بسيط) ---------- */
 const mazeZoom = () => clamp(Math.min(W, H) / (MAZE.cell * 5.2), 0.62, 1.05);
 function mazeCamera(dt, snap) {
-  const z = clamp(mazeZoom() * (mz.zoomMult || 1), 0.38, 1.65);
+  const z = mazeZoom();
   cam.zoom = snap ? z : lerp(cam.zoom, z, 1 - Math.exp(-4 * dt));
   const vw = W / cam.zoom, vh = H / cam.zoom, pad = 60;
   const lx = clamp(player.vx * 0.25, -70, 70), ly = clamp(player.vy * 0.25, -70, 70);
@@ -1174,6 +1181,297 @@ addEventListener('keydown', e => {
   if ((e.code === 'Enter' || e.code === 'Space') && a && (a.id === 'mazeBtn' || a.id === 'modeBtn2')) e.stopPropagation();
 }, true);
 
+/* =====================================================================
+   🎯 الإصدار 2.0 — الساعة البطيئة ⏳ + المهام اليومية + مكافأة الدخول + الإنجازات + ملف اللاعب
+   ===================================================================== */
+const ES_BUILD = '2.0.0';
+const SLOW = { time: 6, factor: 0.5 };                   // الساعة البطيئة: 6 ثوانٍ بنصف السرعة
+let slowT = 0;
+function pickPowerKind() {                               // 32% درع (إن لم يكن معك) · 34% ساعة · الباقي جليد
+  const r = Math.random();
+  return (!shield && r < 0.32) ? 'shield' : (r < 0.66 ? 'slow' : 'ice');
+}
+
+/* ---------- الحفظ ---------- */
+const hubLoad = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? v : def; } catch (e) { return def; } };
+const LIFE0 = { runs: 0, gems: 0, time: 0, bestCombo: 0, bestLevel: 0, bestRun: 0, bestTime: 0, dashes: 0, pulses: 0, saves: 0,
+                ice: 0, slow: 0, coinsEarned: 0, mazeRuns: 0, mazeGems: 0, skinsBought: 0, upgBought: 0, missionsDone: 0 };
+const life = Object.assign({}, LIFE0);
+{ const sv = hubLoad('sh_life', {}); for (const k in LIFE0) life[k] = Math.max(0, Number(sv[k]) || 0); }
+const ach = hubLoad('sh_ach', {});
+let daily = hubLoad('sh_daily', null);
+const streak = Object.assign({ last: '', count: 0 }, hubLoad('sh_streak', {}));
+streak.count = Math.max(0, Number(streak.count) || 0);
+let hubDirty = false, hubAcc = 0;
+function hubFlush() {
+  if (!hubDirty) return;
+  hubDirty = false;
+  try {
+    localStorage.setItem('sh_life', JSON.stringify(life));
+    localStorage.setItem('sh_ach', JSON.stringify(ach));
+    localStorage.setItem('sh_daily', JSON.stringify(daily));
+    localStorage.setItem('sh_streak', JSON.stringify(streak));
+  } catch (e) {}
+}
+addEventListener('pagehide', hubFlush);
+addEventListener('blur', hubFlush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hubFlush(); });
+
+/* ---------- التاريخ المحلي ---------- */
+const dkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const todayKey = () => dkey(new Date());
+const yesterdayKey = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dkey(d); };
+
+/* ---------- إشعارات صغيرة ---------- */
+const toastEl = $('toast'), toastQ = [];
+let toastBusy = false;
+function toast(msg) { toastQ.push(msg); if (!toastBusy) toastNext(); }
+function toastNext() {
+  const m = toastQ.shift();
+  if (!m) { toastBusy = false; return; }
+  toastBusy = true;
+  toastEl.textContent = m; toastEl.classList.add('show');
+  setTimeout(() => { toastEl.classList.remove('show'); setTimeout(toastNext, 260); }, 2600);
+}
+function grantCoins(n) {                                  // مكافآت المهام والإنجازات (لا تُحسب ضمن عملات الجولة)
+  coins += n; life.coinsEarned += n; hubDirty = true;
+  saveCoins(); refreshCoinTexts();
+}
+
+/* ---------- مكافأة الدخول اليومية (سلسلة 7 أيام) ---------- */
+const DAILY_REWARDS = [300, 450, 600, 800, 1000, 1300, 2000];
+const loginClaimable = () => streak.last !== todayKey();
+const nextStreakCount = () => streak.last === yesterdayKey() ? streak.count + 1 : (streak.last === todayKey() ? streak.count : 1);
+function claimLogin() {
+  if (!loginClaimable()) return;
+  streak.count = streak.last === yesterdayKey() ? streak.count + 1 : 1;
+  streak.last = todayKey();
+  const rw = DAILY_REWARDS[(streak.count - 1) % 7];
+  grantCoins(rw); sfx.buy();
+  toast('🎁 مكافأة اليوم ' + streak.count + ': +' + fmtN(rw) + ' 🪙');
+  hubCheck(); hubFlush(); updateHubBadge(); hubRender();
+}
+function updateHubBadge() {
+  const n = loginClaimable();
+  $('hubBtn').classList.toggle('dot', n); $('hubBtn2').classList.toggle('dot', n);
+}
+
+/* ---------- المهام اليومية (3 مهام تُسلَّم مكافآتها فور الإنجاز) ---------- */
+const times = n => n === 1 ? 'مرة واحدة' : n === 2 ? 'مرتين' : n <= 10 ? n + ' مرات' : n + ' مرة';
+const MISSION_POOL = [
+  { id: 'gems',  t: [40, 70, 110], txt: n => `اجمع ${n} جوهرة`,                       rw: n => n * 8 },
+  { id: 'combo', t: [5, 8, 12],    txt: n => `حقق كومبو ${n} متتالية في جولة واحدة`,  rw: n => n * 60 },
+  { id: 'time',  t: [60, 100, 150],txt: n => `انجُ ${n} ثانية في جولة واحدة`,          rw: n => n * 5 },
+  { id: 'dash',  t: [15, 25, 40],  txt: n => `اندفع ${times(n)}`,                        rw: n => n * 20 },
+  { id: 'pulse', t: [4, 7, 10],    txt: n => `أطلق ${n} نبضات نور`,                   rw: n => n * 70 },
+  { id: 'ice',   t: [2, 4, 6],     txt: n => `جمّد الظل ${times(n)}`,                   rw: n => n * 120 },
+  { id: 'saves', t: [1, 2, 3],     txt: n => `أنقذك الدرع ${times(n)}`,                 rw: n => n * 250 },
+  { id: 'slow',  t: [2, 3, 5],     txt: n => n === 2 ? 'التقط ساعتين بطيئتين ⏳' : `التقط ${n} ساعات بطيئة ⏳`,             rw: n => n * 140 },
+  { id: 'level', t: [6, 9, 12],    txt: n => `بلغ المستوى ${n} في جولة واحدة`,        rw: n => n * 70 },
+  { id: 'runs',  t: [3, 5, 8],     txt: n => `العب ${n} جولات`,                       rw: n => n * 90 }
+];
+function dailyEnsure() {
+  const t = todayKey();
+  if (daily && daily.date === t && Array.isArray(daily.missions) && daily.missions.length === 3 &&
+      daily.missions.every(m => MISSION_POOL.some(d => d.id === m.id))) return;
+  const pool = MISSION_POOL.slice();
+  for (let i = pool.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  daily = { date: t, missions: pool.slice(0, 3).map(d => ({ id: d.id, target: d.t[(Math.random() * d.t.length) | 0], prog: 0, done: false })) };
+  hubDirty = true;
+}
+function mTrack(id, v, isBest) {
+  dailyEnsure();
+  for (const m of daily.missions) {
+    if (m.id !== id || m.done) continue;
+    m.prog = isBest ? Math.max(m.prog, v) : m.prog + v;
+    hubDirty = true;
+    if (m.prog >= m.target) {
+      m.done = true; m.prog = m.target;
+      const d = MISSION_POOL.find(x => x.id === id), rw = d.rw(m.target);
+      grantCoins(rw); life.missionsDone++;
+      toast('🎯 مهمة أُنجزت: ' + d.txt(m.target) + '  +' + fmtN(rw) + ' 🪙');
+      sfx.buy(); hubCheck(); hubFlush();
+    }
+  }
+}
+
+/* ---------- الإنجازات (مكافأة تلقائية عند فتحها) ---------- */
+const ACHS = [
+  { id: 'a_first',  ico: '🎮', name: 'البداية',          desc: 'أنهِ جولتك الأولى',                 rw: 200,   p: () => [life.runs, 1] },
+  { id: 'a_gems1',  ico: '💎', name: 'جامع الجواهر',     desc: 'اجمع 100 جوهرة إجمالًا',             rw: 500,   p: () => [life.gems, 100] },
+  { id: 'a_gems2',  ico: '💎', name: 'صائد الجواهر',     desc: 'اجمع 1,000 جوهرة إجمالًا',           rw: 2500,  p: () => [life.gems, 1000] },
+  { id: 'a_gems3',  ico: '💎', name: 'خبير الجواهر',     desc: 'اجمع 5,000 جوهرة إجمالًا',           rw: 10000, p: () => [life.gems, 5000] },
+  { id: 'a_run25',  ico: '🏃', name: 'نفَس طويل',        desc: '25 جوهرة في جولة كلاسيكية واحدة',    rw: 600,   p: () => [life.bestRun, 25] },
+  { id: 'a_run100', ico: '🏃', name: 'عدّاء الظلال',     desc: '100 جوهرة في جولة كلاسيكية واحدة',   rw: 3000,  p: () => [life.bestRun, 100] },
+  { id: 'a_combo10',ico: '🔥', name: 'سلسلة نارية',      desc: 'كومبو 10 متتالية',                   rw: 800,   p: () => [life.bestCombo, 10] },
+  { id: 'a_combo20',ico: '🔥', name: 'لا يُوقَف',        desc: 'كومبو 20 متتالية',                   rw: 2500,  p: () => [life.bestCombo, 20] },
+  { id: 'a_lvl10',  ico: '⭐', name: 'مستوى 10',         desc: 'بلغ المستوى 10',                     rw: 1000,  p: () => [life.bestLevel, 10] },
+  { id: 'a_lvl25',  ico: '🌟', name: 'مستوى 25',         desc: 'بلغ المستوى 25',                     rw: 3500,  p: () => [life.bestLevel, 25] },
+  { id: 'a_lvl51',  ico: '🧩', name: 'بوابة المتاهة',    desc: 'بلغ المستوى 51',                     rw: 12000, p: () => [life.bestLevel, 51] },
+  { id: 'a_time',   ico: '⏱', name: 'صامد',             desc: 'انجُ 3 دقائق في جولة واحدة',         rw: 1500,  p: () => [life.bestTime, 180] },
+  { id: 'a_dash',   ico: '⚡', name: 'سريع كالبرق',      desc: 'اندفع 200 مرة',                      rw: 800,   p: () => [life.dashes, 200] },
+  { id: 'a_pulse',  ico: '✦',  name: 'سيّد النور',       desc: 'أطلق 100 نبضة نور',                  rw: 1000,  p: () => [life.pulses, 100] },
+  { id: 'a_save',   ico: '🛡', name: 'محظوظ',            desc: 'أنقذك الدرع 30 مرة',                 rw: 1200,  p: () => [life.saves, 30] },
+  { id: 'a_ice',    ico: '❄',  name: 'قلب جليدي',        desc: 'جمّد الظل 40 مرة',                   rw: 1200,  p: () => [life.ice, 40] },
+  { id: 'a_slow',   ico: '⏳', name: 'سيّد الزمن',       desc: 'التقط 25 ساعة بطيئة',                rw: 1000,  p: () => [life.slow, 25] },
+  { id: 'a_maze',   ico: '🧩', name: 'ضائع في المتاهة',  desc: 'ادخل طور أرض المتاهة',               rw: 2000,  p: () => [life.mazeRuns, 1] },
+  { id: 'a_shop',   ico: '🛍', name: 'زبون جديد',        desc: 'اشترِ أول شخصية',                    rw: 1500,  p: () => [life.skinsBought, 1] },
+  { id: 'a_upg',    ico: '🔧', name: 'مطوِّر',           desc: 'اشترِ 5 ترقيات',                     rw: 2000,  p: () => [life.upgBought, 5] },
+  { id: 'a_daily',  ico: '📅', name: 'منتظم',            desc: 'أنجز 10 مهام يومية',                 rw: 2500,  p: () => [life.missionsDone, 10] },
+  { id: 'a_streak', ico: '🎁', name: 'سلسلة أسبوع',      desc: 'سجّل دخولك 7 أيام متتالية',          rw: 5000,  p: () => [streak.count, 7] }
+];
+function hubCheck() {
+  for (const a of ACHS) {
+    if (ach[a.id]) continue;
+    const [c, t] = a.p();
+    if (c < t) continue;
+    ach[a.id] = 1; hubDirty = true;
+    grantCoins(a.rw);
+    toast('🏆 إنجاز: ' + a.name + '  +' + fmtN(a.rw) + ' 🪙');
+    sfx.level();
+  }
+}
+
+/* ---------- نقاط الربط مع اللعبة ---------- */
+function hubGem() {
+  life.gems++; if (mz.on) life.mazeGems++;
+  if (combo > life.bestCombo) life.bestCombo = combo;
+  hubDirty = true;
+  mTrack('gems', 1, false); mTrack('combo', combo, true); hubCheck();
+}
+function hubCount(key, mid) { life[key]++; hubDirty = true; mTrack(mid, 1, false); hubCheck(); }
+function hubLevel(l) {
+  if (l > life.bestLevel) { life.bestLevel = l; hubDirty = true; }
+  mTrack('level', l, true); hubCheck();
+}
+function hubTick(dt) {                                    // مرة كل ثانية أثناء اللعب
+  hubAcc += dt;
+  if (hubAcc < 1) return;
+  hubAcc = 0;
+  if (stats.time > life.bestTime) { life.bestTime = stats.time; hubDirty = true; }
+  mTrack('time', stats.time, true); hubCheck();
+  if (hubDirty) hubFlush();
+}
+function hubRunEnd() {
+  life.runs++; life.time += stats.time;
+  if (stats.time > life.bestTime) life.bestTime = stats.time;
+  if (mz.on) life.mazeRuns++; else if (gemsCount > life.bestRun) life.bestRun = gemsCount;
+  hubDirty = true;
+  mTrack('runs', 1, false); mTrack('time', stats.time, true);
+  hubCheck(); hubFlush(); updateHubBadge();
+}
+function hubInit() {                                      // يحتسب تقدّم اللاعب القديم ضمن الإنجازات
+  life.bestLevel = Math.max(life.bestLevel, maxLevel, levelOf(best));
+  life.bestRun = Math.max(life.bestRun, best);
+  life.bestCombo = Math.max(life.bestCombo, bestCombo);
+  hubDirty = true;
+  dailyEnsure(); hubCheck(); updateHubBadge(); hubFlush();
+}
+
+/* ---------- واجهة اللوحة ---------- */
+const hubUI = { panel: $('hub'), body: $('hubBody'), coins: $('hubCoins'), tabs: { day: $('hTabDay'), ach: $('hTabAch'), me: $('hTabMe') } };
+let hubOpen = false, hubFrom = 'menu', hubTab = 'day';
+const hel = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const hbar = (cur, tgt) => { const b = hel('div', 'hbar'), i = document.createElement('i'); i.style.width = (clamp(cur / tgt, 0, 1) * 100).toFixed(1) + '%'; b.appendChild(i); return b; };
+const fmtDur = t => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return h ? h + ' س ' + m + ' د' : m + ' د ' + (t % 60) + ' ث'; };
+const frac = (a, b) => '\u2066' + a + ' / ' + b + '\u2069';   // يثبّت ترتيب «التقدّم / الهدف» داخل النص العربي
+const TITLES = [[0, 'مبتدئ'], [100, 'متسلل'], [500, 'مطارَد'], [1500, 'هارب ماهر'], [4000, 'سيّد الظلال'], [10000, 'أسطورة النور']];
+
+function openHub(from) {
+  hubOpen = true; hubFrom = from;
+  el.menu.classList.add('hidden'); el.over.classList.add('hidden');
+  dailyEnsure(); hubRender();
+  hubUI.panel.classList.remove('hidden');
+  hubUI.panel.scrollTop = 0;
+}
+function closeHub() {
+  hubOpen = false;
+  hubUI.panel.classList.add('hidden');
+  (hubFrom === 'over' ? el.over : el.menu).classList.remove('hidden');
+  refreshCoinTexts(); updateHubBadge(); hubFlush();
+}
+function hubRender() {
+  hubUI.coins.textContent = '🪙 ' + fmtN(coins);
+  for (const k in hubUI.tabs) { const on = k === hubTab; hubUI.tabs[k].classList.toggle('on', on); hubUI.tabs[k].setAttribute('aria-selected', on); }
+  const b = hubUI.body; b.textContent = '';
+  if (hubTab === 'day') renderDay(b); else if (hubTab === 'ach') renderAch(b); else renderMe(b);
+}
+function renderDay(b) {
+  const cl = loginClaimable(), cnt = cl ? nextStreakCount() : streak.count, ci = (Math.max(cnt, 1) - 1) % 7;
+  const card = hel('div', 'hcard');
+  const hd = hel('div', 'hrow'); hd.append(hel('b', '', '🎁 مكافأة الدخول اليومية'), hel('small', '', 'السلسلة: ' + streak.count + ' يوم'));
+  const days = hel('div', 'days');
+  DAILY_REWARDS.forEach((r, i) => {
+    const got = cl ? (i < ci && cnt > 1) : i <= ci;
+    const d = hel('div', 'day' + (i === ci ? ' cur' : '') + (got ? ' got' : ''));
+    d.append(hel('small', '', 'يوم ' + (i + 1)), hel('b', '', fmtN(r)));
+    days.appendChild(d);
+  });
+  const btn = hel('button', 'main sm', cl ? 'استلم +' + fmtN(DAILY_REWARDS[ci]) + ' 🪙' : 'تم الاستلام — عُد غدًا');
+  btn.disabled = !cl; btn.addEventListener('click', claimLogin);
+  card.append(hd, days, btn, hel('small', '', 'ادخل يوميًا دون انقطاع لتزداد المكافأة حتى اليوم السابع.'));
+  b.appendChild(card);
+
+  b.appendChild(hel('h3', 'hsec', 'مهام اليوم'));
+  for (const m of daily.missions) {
+    const d = MISSION_POOL.find(x => x.id === m.id);
+    const c = hel('div', 'hcard' + (m.done ? ' done' : ''));
+    const r = hel('div', 'hrow');
+    r.append(hel('b', '', (m.done ? '✅ ' : '') + d.txt(m.target)), hel('span', 'rw', '+' + fmtN(d.rw(m.target)) + ' 🪙'));
+    c.append(r, hbar(m.prog, m.target), hel('small', '', frac(Math.floor(m.prog), m.target)));
+    b.appendChild(c);
+  }
+  b.appendChild(hel('small', 'hnote', 'تتجدد المهام كل يوم عند منتصف الليل، وتصلك مكافأتها فور الإنجاز.'));
+}
+function renderAch(b) {
+  const n = ACHS.filter(a => ach[a.id]).length;
+  b.appendChild(hel('small', 'hnote', 'أنجزت ' + n + ' من ' + ACHS.length + ' — مكافأة كل إنجاز تُضاف تلقائيًا.'));
+  for (const a of ACHS) {
+    const [c, t] = a.p(), done = !!ach[a.id];
+    const card = hel('div', 'hcard' + (done ? ' done' : ''));
+    const r = hel('div', 'hrow');
+    r.append(hel('b', '', (done ? '✅ ' : a.ico + ' ') + a.name), hel('span', 'rw', '+' + fmtN(a.rw) + ' 🪙'));
+    card.append(r, hel('small', '', a.desc), hbar(c, t), hel('small', '', frac(fmtN(Math.min(Math.floor(c), t)), fmtN(t))));
+    b.appendChild(card);
+  }
+}
+function renderMe(b) {
+  const g = life.gems, cur = TITLES.filter(t => g >= t[0]).pop(), nxt = TITLES.find(t => g < t[0]);
+  const top = hel('div', 'hcard');
+  top.append(hel('small', '', 'لقبك'), hel('b', 'htitle', cur[1]));
+  if (nxt) top.append(hbar(g, nxt[0]), hel('small', '', frac(fmtN(g), fmtN(nxt[0])) + ' جوهرة للقب «' + nxt[1] + '»'));
+  b.appendChild(top);
+  const rows = [
+    ['الجولات', fmtN(life.runs)], ['إجمالي الجواهر', fmtN(life.gems)],
+    ['وقت اللعب', fmtDur(life.time)], ['أعلى كومبو', fmtN(life.bestCombo)],
+    ['أعلى مستوى', fmtN(life.bestLevel)], ['أفضل نتيجة', fmtN(best)],
+    ['أفضل نتيجة في المتاهة', fmtN(mazeBest)], ['جولات المتاهة', fmtN(life.mazeRuns)],
+    ['مرات الاندفاع', fmtN(life.dashes)], ['نبضات النور', fmtN(life.pulses)],
+    ['إنقاذ بالدرع', fmtN(life.saves)], ['تجميد الظل', fmtN(life.ice)],
+    ['ساعات بطيئة', fmtN(life.slow)], ['مهام منجزة', fmtN(life.missionsDone)],
+    ['عملات مكتسبة', fmtN(life.coinsEarned)], ['الإنجازات', frac(ACHS.filter(a => ach[a.id]).length, ACHS.length)]
+  ];
+  const grid = hel('div', 'hgrid');
+  for (const [k, v] of rows) { const c = hel('div', 'hs'); c.append(hel('b', '', v), hel('small', '', k)); grid.appendChild(c); }
+  b.appendChild(grid);
+  b.appendChild(hel('small', 'hnote', 'الإصدار ' + ES_BUILD));
+}
+
+$('hubBtn').addEventListener('click', () => { audioOn(); openHub('menu'); });
+$('hubBtn2').addEventListener('click', () => { audioOn(); openHub('over'); });
+$('hubClose').addEventListener('click', closeHub);
+for (const k in hubUI.tabs) hubUI.tabs[k].addEventListener('click', () => { hubTab = k; hubRender(); });
+// أثناء فتح اللوحة: Esc يغلقها، ولا تصل المفاتيح إلى اللعبة (لا يبدأ Enter جولة)
+addEventListener('keydown', e => {
+  if (!hubOpen) {
+    const a = document.activeElement;
+    if ((e.code === 'Enter' || e.code === 'Space') && a && (a.id === 'hubBtn' || a.id === 'hubBtn2')) e.stopPropagation();
+    return;
+  }
+  if (e.code === 'Escape') closeHub();
+  e.stopPropagation();
+}, true);
+
 /* ---------- منطق اللعبة ---------- */
 function shadowMaxSpeed() {
   const f = Math.min(SHADOW.capFactor, SHADOW.baseFactor * (1 + SHADOW.perGem * gemsEff()));
@@ -1202,7 +1500,7 @@ function spawnGem() {
 function spawnPower() {
   if (mz.on) { mazeSpawnPower(); return; }
   const p = freePoint(Math.min(180, W * 0.25), 140);
-  power = { x: p.x, y: p.y, life: POWER_LIFE, born: time, kind: (!shield && Math.random() < 0.4) ? 'shield' : 'ice' };
+  power = { x: p.x, y: p.y, life: POWER_LIFE, born: time, kind: pickPowerKind() };
 }
 function nextPowerDelay() {
   // كلما زادت الجواهر أصبحت قوة الطوارئ أندر (حتى الضعف) لرفع الصعوبة
@@ -1226,11 +1524,11 @@ function applySkin() {
   pR = PLAYER.r * (skin.radius || 1) * charK;
 }
 function refreshCoinTexts() {
-  el.menuCoins.textContent = 'رصيدك 🪙 ' + coins;
-  el.shopCoins.textContent = '🪙 ' + coins;
+  el.menuCoins.textContent = 'رصيدك 🪙 ' + fmtN(coins);
+  el.shopCoins.textContent = '🪙 ' + fmtN(coins);
 }
 function addCoins(n) {
-  coins += n; runCoins += n;
+  coins += n; runCoins += n; life.coinsEarned += n; hubDirty = true;
   saveCoins();
 }
 function floatText(text, x, y, color) {
@@ -1256,8 +1554,11 @@ function collectGem() {
   comboT = comboTime(); comboWarned = false;
   if (combo === 6) comboBeat = 0.3;
   stats.maxCombo = Math.max(stats.maxCombo, combo);
+  hubGem();
   const mult = comboMult();
-  const gain = Math.max(1, Math.round(mult * (skin.coinMul || 1)));
+  const rawGain = mult * (skin.coinMul || 1) * coinBoost();
+  const gain = !upg.coin ? Math.max(1, Math.round(mult * (skin.coinMul || 1)))                       // بدون ترقية: السلوك القديم تمامًا
+    : Math.max(1, Math.floor(rawGain) + (Math.random() < rawGain - Math.floor(rawGain) ? 1 : 0));    // معها: تقريب عشوائي عادل
   addCoins(gain);
   sfx.gem(combo);
   burst(g.x, g.y, 30, `hsl(${g.h},100%,70%)`, 300, 4);
@@ -1270,7 +1571,7 @@ function collectGem() {
 }
 
 function levelUp(nl) {
-  level = nl; noteLevel(nl);
+  level = nl; noteLevel(nl); if (!mz.on) hubLevel(nl);
   const th = THEMES[(level - 1) % THEMES.length];
   themeFrom = themeMix(); themeTo = th; themeT = 0;
   const bonus = mz.on ? MAZE.levelBonus : 5 * level;
@@ -1287,7 +1588,7 @@ function levelUp(nl) {
 }
 
 function breakShield() {
-  shield = false; invuln = shieldInv(); stats.saves++;
+  shield = false; invuln = shieldInv(); stats.saves++; hubCount('saves', 'saves');
   const dx = shadow.x - player.x, dy = shadow.y - player.y, d = Math.hypot(dx, dy) || 1;
   const gap = pR + sR + 14;
   if (!mz.on) { shadow.x = player.x + dx / d * gap; shadow.y = player.y + dy / d * gap; }
@@ -1310,7 +1611,7 @@ function dash() {
   }
   const l = Math.hypot(dx, dy) || 1;
   player.vx = dx / l * DASH.speed; player.vy = dy / l * DASH.speed;
-  dashT = DASH.time; dashCd = dashCdMax(); stats.dashes++;
+  dashT = DASH.time; dashCd = dashCdMax(); stats.dashes++; hubCount('dashes', 'dash');
   sfx.dash();
   burst(player.x, player.y, 14, skin.glow, 220, 4, { life: 0.4 });
 }
@@ -1323,7 +1624,7 @@ function endCombo() {
 /* ---------- نبضة النور ---------- */
 function pulse() {
   if (state !== 'play' || pulseCd > 0) return;
-  pulseCd = pulseCdMax(); stats.pulses++;
+  pulseCd = pulseCdMax(); stats.pulses++; hubCount('pulses', 'pulse');
   waves.push({ x: player.x, y: player.y, t: 0, dur: PULSE.dur, max: pulseRadius(), hit: false, rgb: skin.rgb });
   revealT = PULSE.reveal;
   invuln = Math.max(invuln, 0.35);                       // لحظة أمان تضمن نجاح الدفع حتى لو لامسك الظل
@@ -1380,7 +1681,7 @@ function renderShop() {
     const p = document.createElement('p'); p.textContent = s.perk;
     const tr = document.createElement('span'); tr.className = 'tr'; tr.textContent = 'الأثر: ' + s.trailName;
     const b = document.createElement('button');
-    b.textContent = isOn ? 'مختارة' : isOwned ? 'اختر' : 'شراء 🪙 ' + s.price;
+    b.textContent = isOn ? 'مختارة' : isOwned ? 'اختر' : 'شراء 🪙 ' + fmtN(s.price);
     b.disabled = isOn;
     b.addEventListener('click', () => onSkinClick(s));
     card.append(cv, h, p, tr, b);
@@ -1397,7 +1698,7 @@ function setTab(t) { shopTab = t; shopMsg(''); renderShop(); }
 function renderUpgrades() {
   el.upgGrid.textContent = '';
   for (const u of UPGRADES) {
-    const lv = upg[u.id], maxed = lv >= MAX_UPG, cost = u.costs[lv];
+    const lv = upg[u.id], maxed = lv >= MAX_UPG, cost = upgCost(u, lv);
     const card = document.createElement('div');
     card.className = 'skin upg' + (maxed ? ' maxed' : '');
     card.style.setProperty('--rgb', u.rgb);
@@ -1409,7 +1710,7 @@ function renderUpgrades() {
     const p = document.createElement('p');
     p.textContent = u.label + '\nالآن: ' + u.show(lv) + (maxed ? '' : '\nالتالي: ' + u.show(lv + 1));
     const b = document.createElement('button');
-    b.textContent = maxed ? 'أقصى مستوى' : 'ترقية 🪙 ' + cost;
+    b.textContent = maxed ? 'أقصى مستوى' : 'ترقية 🪙 ' + fmtN(cost);
     b.disabled = maxed;
     if (!maxed && coins < cost) card.classList.add('locked');
     b.addEventListener('click', () => onUpgClick(u));
@@ -1421,14 +1722,14 @@ function onUpgClick(u) {
   audioOn();
   const lv = upg[u.id];
   if (lv >= MAX_UPG) return;
-  const cost = u.costs[lv];
+  const cost = upgCost(u, lv);
   if (coins < cost) {
-    shopMsg(`تحتاج ${cost - coins} عملة إضافية لترقية ${u.name}`, true);
+    shopMsg(`تحتاج ${fmtN(cost - coins)} عملة إضافية لترقية ${u.name}`, true);
     sfx.deny();
     return;
   }
-  coins -= cost; upg[u.id] = lv + 1;
-  saveCoins(); saveUpg();
+  coins -= cost; upg[u.id] = lv + 1; life.upgBought++; hubDirty = true;
+  saveCoins(); saveUpg(); hubCheck();
   shopMsg(`تمت ترقية ${u.name} إلى المستوى ${lv + 1}`);
   sfx.buy();
   renderShop();
@@ -1437,12 +1738,12 @@ function onSkinClick(s) {
   audioOn();
   if (!owned.includes(s.id)) {
     if (coins < s.price) {
-      shopMsg(`تحتاج ${s.price - coins} عملة إضافية لشراء ${s.name}`, true);
+      shopMsg(`تحتاج ${fmtN(s.price - coins)} عملة إضافية لشراء ${s.name}`, true);
       sfx.deny();
       return;
     }
-    coins -= s.price; owned.push(s.id);
-    saveCoins(); saveOwned();
+    coins -= s.price; owned.push(s.id); life.skinsBought++; hubDirty = true;
+    saveCoins(); saveOwned(); hubCheck();
     shopMsg(`اشتريت ${s.name}!`);
   } else {
     shopMsg(`اخترت ${s.name}`);
@@ -1471,7 +1772,7 @@ function reset() {
   gemsCount = 0; freezeT = 0; freezeBlend = 0; shake = 0; danger = 0; newRecord = false;
   level = 1; combo = 0; comboT = 0; runCoins = 0; shield = false; invuln = 0; freezeMax = FREEZE_TIME;
   dashT = 0; dashCd = 0; lungeWarn = 0; lungeT = 0; lungeCd = 8; floats.length = 0;
-  pulseCd = 0; revealT = 0; shadowStun = 0; trailAcc = 0; ghostT = 0; comboBeat = 0; comboWarned = false;
+  pulseCd = 0; revealT = 0; shadowStun = 0; slowT = 0; trailAcc = 0; ghostT = 0; comboBeat = 0; comboWarned = false;
   waves.length = 0; stats = newStats();
   themeFrom = themeTo = THEMES[0]; themeT = 1;
   applySkin();
@@ -1539,6 +1840,7 @@ function die() {
   el.stSave.textContent = stats.saves;
   el.stPulse.textContent = stats.pulses;
   el.stIce.textContent = stats.ice;
+  hubRunEnd();
   combo = 0; comboT = 0;
   el.dash.classList.add('off');
   el.pulse.classList.add('off');
@@ -1583,6 +1885,8 @@ function update(dt) {
   }
   if (dashCd > 0) dashCd -= dt;
   if (pulseCd > 0) pulseCd -= dt;
+  if (slowT > 0) slowT -= dt;
+  hubTick(dt);
   if (revealT > 0) revealT -= dt;
 
   /* --- اللاعب: تسارع + احتكاك (مع الاندفاع) --- */
@@ -1646,11 +1950,12 @@ function update(dt) {
       }
     }
     let maxS = shadowMaxSpeed(), maxF = shadowMaxForce();
+    if (slowT > 0) maxS *= SLOW.factor;                           // الساعة البطيئة: نصف السرعة
     if (lungeWarn > 0) maxS *= 0.35;                              // يتهيّأ للانقضاض
     else if (lungeT > 0) { maxS *= 1.45; maxF *= 2.4; }           // النقضة
     // نتوقع موضع اللاعب قليلًا للأمام فيبدو الظل أذكى
     let tx = player.x + player.vx * 0.12, ty = player.y + player.vy * 0.12;
-    if (mz.on) { const t = mazeShadowTarget(); tx = t.x; ty = t.y; maxS = PLAYER.maxSpeed * 0.9999; }   // المتاهة: يتبع المسار بـ 40% من السرعة
+    if (mz.on) { const t = mazeShadowTarget(); tx = t.x; ty = t.y; maxS *= MAZE.shadowSpeed; }   // المتاهة: يتبع المسار بـ 40% من السرعة
     let dx = tx - shadow.x, dy = ty - shadow.y;
     const dl = Math.hypot(dx, dy) || 1;
     dx = dx / dl * maxS; dy = dy / dl * maxS;               // السرعة المطلوبة
@@ -1691,11 +1996,12 @@ function update(dt) {
   /* --- الجوهرة --- */
   if (gem) {
     const gd = Math.hypot(player.x - gem.x, player.y - gem.y);
-    if (skin.magnet && gd < 120 && gd > 1) {                       // مغناطيس الزمرّد
-      const pull = (1 - gd / 120) * 260 * dt;
+    const mg = (skin.magnet || 0) + magnetBonus(), mr = 120 + magnetBonus();   // مغناطيس الشخصية + ترقية المغناطيس
+    if (mg && gd < mr && gd > 1) {
+      const pull = (1 - gd / mr) * 260 * dt;
       gem.x += (player.x - gem.x) / gd * pull; gem.y += (player.y - gem.y) / gd * pull;
     }
-    if (gd < pR + 16 * ik() + (skin.magnet || 0)) collectGem();
+    if (gd < pR + 16 * ik() + mg) collectGem();
     else if (gem.ttl) {
       if (revealT <= 0) gem.left -= dt;      // النبضة توقف مؤقّت اختفاء الجوهرة
       if (gem.left <= 0) { burst(gem.x, gem.y, 14, '#8d93b5', 120, 3); endCombo(); spawnGem(); }
@@ -1715,8 +2021,13 @@ function update(dt) {
         shield = true; sfx.shield();
         burst(power.x, power.y, 36, '#ffe9a8', 300, 4);
         floatText('الدرع جاهز', power.x, power.y - 30, '#ffe9a8');
+      } else if (power.kind === 'slow') {
+        slowT = SLOW.time; stats.slow++; hubCount('slow', 'slow');
+        sfx.slow();
+        burst(power.x, power.y, 36, '#ffcf9a', 300, 4);
+        floatText('الظل أبطأ ⏳', power.x, power.y - 30, '#ffd9ad');
       } else {
-        freezeShadow(FREEZE_TIME + (skin.freezeBonus || 0)); stats.ice++;
+        freezeShadow(FREEZE_TIME + (skin.freezeBonus || 0) + freezeBonusUpg()); stats.ice++; hubCount('ice', 'ice');
         sfx.power();
         burst(power.x, power.y, 36, '#bfe6ff', 300, 4);
       }
@@ -1812,7 +2123,7 @@ function drawReveal() {
   if (gem) mark(gem.x, gem.y, a => `hsla(${gem.h},100%,75%,${a})`);
   if (mz.on) drawMazePath(f);
   if (power) {
-    const c = power.kind === 'shield' ? '255,226,140' : '190,230,255';
+    const c = power.kind === 'shield' ? '255,226,140' : power.kind === 'slow' ? '255,190,120' : '190,230,255';
     mark(power.x, power.y, a => `rgba(${c},${a})`);
   }
 }
@@ -1901,10 +2212,33 @@ function drawShieldItem(p, blink, pulse) {
   ctx.restore();
 }
 
+// أيقونة الساعة البطيئة: ساعة كهرمانية بعقربين
+function drawSlowItem(p, blink, pulse) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.globalAlpha = blink;
+  const gl = ctx.createRadialGradient(0, 0, 0, 0, 0, 56 * pulse);
+  gl.addColorStop(0, 'rgba(255,190,110,.5)'); gl.addColorStop(1, 'rgba(255,190,110,0)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, 56 * pulse, 0, TAU); ctx.fill();
+  ctx.shadowBlur = 18; ctx.shadowColor = '#ffb86b';
+  ctx.strokeStyle = '#ffe2b8'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, 0, 19 * pulse, 0, TAU); ctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * TAU, r1 = 19 * pulse, r2 = r1 - (i % 3 ? 3 : 6);
+    ctx.beginPath(); ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); ctx.stroke();
+  }
+  const m = time * 1.4 - Math.PI / 2, h = m / 12;
+  ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(m) * 12, Math.sin(m) * 12); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(h) * 7.5, Math.sin(h) * 7.5); ctx.stroke();
+  ctx.restore();
+}
+
 function drawPower(p) {
   const blink = p.life < 2.5 ? (Math.sin(time * 14) > 0 ? 1 : 0.25) : 1;
   const pulse = 1 + 0.1 * Math.sin(time * 5);
   if (p.kind === 'shield') { drawShieldItem(p, blink, pulse); return; }
+  if (p.kind === 'slow') { drawSlowItem(p, blink, pulse); return; }
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.globalAlpha = blink;
@@ -1995,6 +2329,18 @@ function drawShadow() {
     ctx.strokeStyle = '#ff4d7d'; ctx.lineWidth = 3;
     ctx.shadowBlur = 16; ctx.shadowColor = '#ff4d7d';
     ctx.beginPath(); ctx.arc(s.x, s.y, r * (1.4 + 0.25 * Math.sin(time * 30)), 0, TAU); ctx.stroke();
+  }
+  if (slowT > 0) {   // ساعة تدور حول الظل أثناء الإبطاء
+    const R = r * 2.1;
+    ctx.globalAlpha = ap * clamp(slowT / 0.5, 0, 1) * 0.9;
+    ctx.strokeStyle = 'rgba(255,200,130,.9)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(s.x, s.y, R, 0, TAU); ctx.stroke();
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * TAU - Math.PI / 2, r2 = R - (i % 3 ? 4 : 8);
+      ctx.beginPath(); ctx.moveTo(s.x + Math.cos(a) * R, s.y + Math.sin(a) * R); ctx.lineTo(s.x + Math.cos(a) * r2, s.y + Math.sin(a) * r2); ctx.stroke();
+    }
+    const ha = time * 0.9 - Math.PI / 2;
+    ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + Math.cos(ha) * R * 0.8, s.y + Math.sin(ha) * R * 0.8); ctx.stroke();
   }
   if (shadowStun > 0) {   // حلقة الإرباك بعد النبضة
     ctx.globalAlpha = ap * clamp(shadowStun / 0.3, 0, 1);
@@ -2144,7 +2490,8 @@ function updateHud() {
   if (cb !== lastBest) { el.best.textContent = cb; lastBest = cb; }
   let label, frac, cls = '';
   if (freezeT > 0)      { label = 'الظل متجمّد'; frac = freezeT / freezeMax; cls = 'active'; }
-  else if (power)       { label = power.kind === 'shield' ? 'درع الحماية ظهر! التقطه' : 'أيقونة الجليد ظهرت! التقطها'; frac = power.life / (power.max || POWER_LIFE); cls = 'ready'; }
+  else if (power)       { label = power.kind === 'shield' ? 'درع الحماية ظهر! التقطه' : power.kind === 'slow' ? 'الساعة البطيئة ظهرت! التقطها' : 'أيقونة الجليد ظهرت! التقطها'; frac = power.life / (power.max || POWER_LIFE); cls = 'ready'; }
+  else if (slowT > 0)   { label = 'الظل أبطأ ⏳'; frac = slowT / SLOW.time; cls = 'active'; }
   else                  { label = 'القوة القادمة لم تظهر بعد'; frac = 1 - powerTimer / powerInterval; }
   if (label !== lastLabel) {
     el.powerLabel.textContent = label; lastLabel = label;
@@ -2152,7 +2499,7 @@ function updateHud() {
   }
   el.barFill.style.width = (clamp(frac, 0, 1) * 100).toFixed(1) + '%';
 
-  if (coins !== lastCoins) { el.coinVal.textContent = coins; lastCoins = coins; }
+  if (coins !== lastCoins) { el.coinVal.textContent = fmtN(coins); lastCoins = coins; }
   if (level !== lastLv) { el.levelTxt.textContent = 'المستوى ' + level; lastLv = level; }
   el.levelFill.style.width = ((gemsEff() % LEVEL_STEP) / LEVEL_STEP * 100).toFixed(1) + '%';
   const showCombo = combo >= 2 && comboT > 0;
@@ -2229,59 +2576,7 @@ $('installBtn').addEventListener('click', onInstall);
 $('installClose').addEventListener('click', closeInstallInfo);
 refreshInstallBtn();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  let pendingWorker = null;
-  let reloadingForUpdate = false;
-  const banner = $('updateBanner');
-  const updateBtn = $('updateNowBtn');
-
-  const showUpdateBanner = (worker) => {
-    if (!worker) return;
-    pendingWorker = worker;
-    if (banner) banner.hidden = false;
-  };
-
-  const listenInstalling = (worker) => {
-    if (!worker) return;
-    worker.addEventListener('statechange', () => {
-      if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-        showUpdateBanner(worker);
-      }
-    });
-  };
-
-  if (updateBtn) {
-    updateBtn.addEventListener('click', () => {
-      if (pendingWorker) {
-        updateBtn.disabled = true;
-        updateBtn.textContent = 'جاري التحديث...';
-        pendingWorker.postMessage({ type: 'SKIP_WAITING' });
-      } else {
-        location.reload();
-      }
-    });
-  }
-
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloadingForUpdate) return;
-    reloadingForUpdate = true;
-    location.reload();
-  });
-
-  addEventListener('load', async () => {
-    try {
-      const reg = await navigator.serviceWorker.register('sw.js');
-      if (reg.waiting && navigator.serviceWorker.controller) {
-        showUpdateBanner(reg.waiting);
-      }
-      if (reg.installing) {
-        listenInstalling(reg.installing);
-      }
-      reg.addEventListener('updatefound', () => {
-        listenInstalling(reg.installing || reg.waiting);
-      });
-      reg.update().catch(() => {});
-    } catch (_) {}
-  });
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
 /* ---------- ربط الأزرار والبدء ---------- */
@@ -2305,16 +2600,11 @@ refreshCoinTexts();
 resize();
 reset();
 updateMazeUI();
+hubInit();
 state = 'menu';
 requestAnimationFrame(frame);
 
 })();
 </script>
-
-<div id="updateBanner" hidden>
-  <span>✨ تحديث جديد متاح للعبة</span>
-  <button id="updateNowBtn" type="button">تحديث الآن</button>
-</div>
-
 </body>
 </html>
